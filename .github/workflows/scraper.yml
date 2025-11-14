@@ -2,13 +2,16 @@ name: Job Scraper
 
 on:
   schedule:
-    # Peak times (Mon-Fri 9am-3pm EST) - every 10 minutes
-    - cron: '*/10 13-19 * * 1-5'  # 9am-3pm EST = 1pm-7pm UTC
+    # Mon-Fri PEAK (9am-3pm EST = 2pm-8pm UTC) - every 10 minutes
+    - cron: '*/10 14-20 * * 1-5'
     
-    # Off-peak weekdays (Mon-Fri, outside 9am-3pm) - every 60 minutes
-    - cron: '0 0-12,20-23 * * 1-5'  # Before 9am and after 3pm EST
+    # Mon-Fri MORNING (6am-9am EST = 11am-2pm UTC) - every 30 minutes
+    - cron: '*/30 11-13 * * 1-5'
+    
+    # Mon-Fri EVENING (3pm-6pm EST = 8pm-11pm UTC) - every 30 minutes
+    - cron: '*/30 20-23 * * 1-5'
   
-  workflow_dispatch:  # Manual trigger button
+  workflow_dispatch:
 
 jobs:
   scrape:
@@ -36,14 +39,16 @@ jobs:
         uses: actions/cache/restore@v3
         with:
           path: data/jobs.db
-          key: jobs-db-${{ github.sha }}
-          restore-keys: |
-            jobs-db-
+          key: jobs-db
+          restore-keys: jobs-db
       
       - name: Run job scraper
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          SENDER_APP_PASSWORD: ${{ secrets.SENDER_APP_PASSWORD }}
+          NOTIFICATION_EMAIL: ${{ secrets.NOTIFICATION_EMAIL }}
         run: python scripts/run_scraper.py
       
       - name: Save database to cache
@@ -51,4 +56,4 @@ jobs:
         if: always()
         with:
           path: data/jobs.db
-          key: jobs-db-${{ github.sha }}
+          key: jobs-db
