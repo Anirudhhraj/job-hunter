@@ -5,19 +5,28 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.config.companies import load_companies
 from src.scrapers.greenhouse import GreenhouseScraper
+from src.scrapers.ashby import AshbyScraper
 import requests
-
 
 # ANSI color codes
 GREEN = '\033[92m'
 RED = '\033[91m'
-YELLOW = '\033[93m'
 RESET = '\033[0m'
 
 
-def test_company_api(identifier):
-    """Test if company API endpoint exists (returns 200 or 404)."""
+def test_greenhouse_api(identifier):
+    """Test if Greenhouse API endpoint exists."""
     url = f"https://boards-api.greenhouse.io/v1/boards/{identifier}/jobs"
+    try:
+        response = requests.get(url, timeout=10)
+        return response.status_code == 200
+    except:
+        return False
+
+
+def test_ashby_api(identifier):
+    """Test if Ashby API endpoint exists."""
+    url = f"https://api.ashbyhq.com/posting-api/job-board/{identifier}"
     try:
         response = requests.get(url, timeout=10)
         return response.status_code == 200
@@ -37,27 +46,36 @@ def test_all_companies():
     print(f"{'='*60}\n")
     
     for name, config in companies.items():
-        if config['ats'] != 'greenhouse':
-            continue
-        
+        ats_type = config['ats']
         identifier = config['identifier']
         
-        # Test API endpoint directly
-        if not test_company_api(identifier):
+        # Test API based on ATS type
+        if ats_type == 'greenhouse':
+            api_works = test_greenhouse_api(identifier)
+        elif ats_type == 'ashby':
+            api_works = test_ashby_api(identifier)
+        else:
+            print(f"{RED}✗ FAIL{RESET} {name}: Unknown ATS type '{ats_type}'")
             broken.append(name)
-            print(f"{RED}✗ FAIL{RESET} {name}: API not found (404)")
             continue
         
-        # API works, now test scraper
+        if not api_works:
+            broken.append(name)
+            print(f"{RED}✗ FAIL{RESET} {name}: API not found (404) - {ats_type}")
+            continue
+        
+        # API works, test scraper
         try:
-            scraper = GreenhouseScraper(identifier)
+            if ats_type == 'greenhouse':
+                scraper = GreenhouseScraper(identifier)
+            elif ats_type == 'ashby':
+                scraper = AshbyScraper(identifier)
+            
             jobs = scraper.fetch_jobs()
             working.append(name)
             
-            if jobs and len(jobs) > 0:
-                print(f"{GREEN}✓ PASS{RESET} {name}: {len(jobs)} jobs")
-            else:
-                print(f"{GREEN}✓ PASS{RESET} {name}: 0 jobs (valid API, not hiring)")
+            job_count = len(jobs) if jobs else 0
+            print(f"{GREEN}✓ PASS{RESET} {name} ({ats_type}): {job_count} jobs")
                 
         except Exception as e:
             broken.append(name)
@@ -73,7 +91,7 @@ def test_all_companies():
     print(f"{'='*60}\n")
     
     if broken:
-        print(f"{RED}Companies to remove from config:{RESET}")
+        print(f"{RED}Companies to remove:{RESET}")
         for company in broken:
             print(f"  - {company}")
         print()

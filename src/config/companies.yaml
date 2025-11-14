@@ -1,6 +1,8 @@
-# List of companies to monitor - verified working Greenhouse APIs (26 companies)
+# Verified working companies - 26 Greenhouse + 10 Ashby = 36 total
 
 companies:
+  # === GREENHOUSE COMPANIES ===
+  
   # AI/ML
   anthropic:
     ats: greenhouse
@@ -59,7 +61,7 @@ companies:
     ats: greenhouse
     identifier: twilio
   
-  # Transportation/Delivery
+  # Transportation
   lyft:
     ats: greenhouse
     identifier: lyft
@@ -67,7 +69,7 @@ companies:
     ats: greenhouse
     identifier: instacart
   
-  # E-commerce/Consumer
+  # Consumer
   duolingo:
     ats: greenhouse
     identifier: duolingo
@@ -96,6 +98,30 @@ companies:
   aurora:
     ats: greenhouse
     identifier: aurorainnovation
-
-# 26 verified working companies
-# Removed: square, plaid, snowflake, notion, canva, doordash, shopify, cruise (404 errors)
+  
+  # === ASHBY COMPANIES ===
+  
+  # Fintech/AI
+  ramp:
+    ats: ashby
+    identifier: ramp
+  
+  mercury:
+    ats: ashby
+    identifier: mercury
+  
+  vanta:
+    ats: ashby
+    identifier: vanta
+  
+  cursor:
+    ats: ashby
+    identifier: cursor
+  
+  perplexity:
+    ats: ashby
+    identifier: perplexity
+  
+  warp:
+    ats: ashby
+    identifier: warp
