@@ -2,14 +2,14 @@ name: Job Scraper
 
 on:
   schedule:
-    # Mon-Fri PEAK (9am-3pm EST = 2pm-8pm UTC) - every 10 minutes
-    - cron: '*/10 14-20 * * 1-5'
+    # Mon-Fri PEAK (9am-3pm EST) - every 5 minutes
+    - cron: '*/5 14-20 * * 1-5'
     
-    # Mon-Fri MORNING (6am-9am EST = 11am-2pm UTC) - every 30 minutes
-    - cron: '*/30 11-13 * * 1-5'
+    # Mon-Fri MORNING (6am-9am EST) - every 15 minutes  
+    - cron: '*/15 11-13 * * 1-5'
     
-    # Mon-Fri EVENING (3pm-6pm EST = 8pm-11pm UTC) - every 30 minutes
-    - cron: '*/30 20-23 * * 1-5'
+    # Mon-Fri EVENING (3pm-6pm EST) - every 15 minutes
+    - cron: '*/15 20-23 * * 1-5'
   
   workflow_dispatch:
 
