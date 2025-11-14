@@ -125,3 +125,47 @@ companies:
   warp:
     ats: ashby
     identifier: warp
+
+# === SMARTRECRUITERS COMPANIES ===
+  
+  visa:
+    ats: smartrecruiters
+    identifier: visa
+  
+  boschgroup:
+    ats: smartrecruiters
+    identifier: boschgroup
+  
+  equinox:
+    ats: smartrecruiters
+    identifier: equinox
+
+# === RECRUITEE COMPANIES ===
+  
+  bunq:
+    ats: recruitee
+    identifier: bunq
+  
+  semrush:
+    ats: recruitee
+    identifier: semrush
+  
+  livestorm:
+    ats: recruitee
+    identifier: livestorm
+  
+  salesforce:
+    ats: recruitee
+    identifier: salesforce
+  
+  calendly:
+    ats: recruitee
+    identifier: calendly
+  
+  epicgames:
+    ats: recruitee
+    identifier: epicgames
+  
+  roblox-recruitee:
+    ats: recruitee
+    identifier: roblox

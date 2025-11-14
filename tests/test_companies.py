@@ -6,6 +6,8 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from src.config.companies import load_companies
 from src.scrapers.greenhouse import GreenhouseScraper
 from src.scrapers.ashby import AshbyScraper
+from src.scrapers.smartrecruiters import SmartRecruitersScraper
+from src.scrapers.recruitee import RecruiteeScraper
 import requests
 
 # ANSI color codes
@@ -27,6 +29,24 @@ def test_greenhouse_api(identifier):
 def test_ashby_api(identifier):
     """Test if Ashby API endpoint exists."""
     url = f"https://api.ashbyhq.com/posting-api/job-board/{identifier}"
+    try:
+        response = requests.get(url, timeout=10)
+        return response.status_code == 200
+    except:
+        return False
+    
+def test_smartrecruiters_api(identifier):
+    """Test if SmartRecruiters API endpoint exists."""
+    url = f"https://api.smartrecruiters.com/v1/companies/{identifier}/postings"
+    try:
+        response = requests.get(url, timeout=10)
+        return response.status_code == 200
+    except:
+        return False
+    
+def test_recruitee_api(identifier):
+    """Test if Recruitee API endpoint exists."""
+    url = f"https://{identifier}.recruitee.com/api/offers"
     try:
         response = requests.get(url, timeout=10)
         return response.status_code == 200
@@ -54,6 +74,10 @@ def test_all_companies():
             api_works = test_greenhouse_api(identifier)
         elif ats_type == 'ashby':
             api_works = test_ashby_api(identifier)
+        elif ats_type == 'smartrecruiters':
+            api_works = test_smartrecruiters_api(identifier)
+        elif ats_type == 'recruitee':
+            api_works = test_recruitee_api(identifier)
         else:
             print(f"{RED}✗ FAIL{RESET} {name}: Unknown ATS type '{ats_type}'")
             broken.append(name)
@@ -70,6 +94,10 @@ def test_all_companies():
                 scraper = GreenhouseScraper(identifier)
             elif ats_type == 'ashby':
                 scraper = AshbyScraper(identifier)
+            elif ats_type == 'smartrecruiters':
+                scraper = SmartRecruitersScraper(identifier)
+            elif ats_type == 'recruitee':
+                scraper = RecruiteeScraper(identifier)
             
             jobs = scraper.fetch_jobs()
             working.append(name)

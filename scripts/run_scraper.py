@@ -13,6 +13,8 @@ from src.config.job_filter import job_filter
 from src.utils.logger import setup_logger
 from src.utils.time_utils import is_recent_job
 from src.config.settings import settings
+from src.scrapers.smartrecruiters import SmartRecruitersScraper
+from src.scrapers.recruitee import RecruiteeScraper
 from src.notifications.telegram_notifier import send_telegram_notification
 
 logger = setup_logger(__name__)
@@ -29,7 +31,7 @@ def scrape_all_companies():
     
     try:
         # Get all companies (both Greenhouse and Ashby)
-        all_companies = get_companies_by_ats('greenhouse') + get_companies_by_ats('ashby')
+        all_companies = get_companies_by_ats('greenhouse') + get_companies_by_ats('ashby')+get_companies_by_ats('smartrecruiters')+get_companies_by_ats('recruitee')
         logger.info(f"Found {len(all_companies)} companies to scrape")
         
         for company in all_companies:
@@ -43,6 +45,10 @@ def scrape_all_companies():
                     scraper = GreenhouseScraper(identifier)
                 elif ats_type == 'ashby':
                     scraper = AshbyScraper(identifier)
+                elif ats_type == 'smartrecruiters':
+                    scraper = SmartRecruitersScraper(identifier)
+                elif ats_type == 'recruitee':
+                    scraper = RecruiteeScraper(identifier)
                 else:
                     logger.warning(f"Unknown ATS type '{ats_type}' for {company_name}")
                     continue
