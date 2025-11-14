@@ -1,0 +1,24 @@
+# List of companies to monitor for job postings
+# Format: company_name: {ats: greenhouse/lever, identifier: company_identifier}
+
+companies:
+  anthropic:
+    ats: greenhouse
+    identifier: anthropic
+    
+  deepmind:
+    ats: greenhouse
+    identifier: deepmind
+    
+  stripe:
+    ats: greenhouse
+    identifier: stripe
+    
+  databricks:
+    ats: greenhouse
+    identifier: databricks
+
+# Add more companies here as you discover them
+# To find a company's identifier:
+# - For Greenhouse: Check if https://boards.greenhouse.io/COMPANY_NAME works
+# - For Lever: Check if https://jobs.lever.co/COMPANY_NAME works
