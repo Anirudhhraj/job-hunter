@@ -39,10 +39,16 @@ def scrape_all_companies():
                     logger.info(f"Fetched {len(jobs)} jobs from {company_name}, filtering...")
                     
                     for job_data in jobs:
-                        # FILTER BEFORE SAVING
-                        if not job_filter.should_process(job_data):
+                        # FILTER BEFORE SAVING - returns (bool, score)
+                        should_save, match_score = job_filter.should_process(job_data)
+                        
+                        if not should_save:
                             filtered_out_count += 1
                             continue
+                        
+                        # Add match score to job data
+                        if match_score is not None:
+                            job_data['match_score'] = match_score
                         
                         # Only save jobs that pass filter
                         job, is_new = upsert_job(db, job_data)
@@ -78,7 +84,8 @@ def show_new_jobs(hours=1):
             print("="*60)
             
             for job in new_jobs:
-                print(f"\n{job.title}")
+                match_str = f" (Match: {job.match_score}%)" if job.match_score else ""
+                print(f"\n{job.title}{match_str}")
                 print(f"  Company: {job.company}")
                 print(f"  Location: {job.location}")
                 print(f"  URL: {job.url}")

@@ -36,20 +36,19 @@ locations:
 # Title keywords (case-insensitive, partial match)
 title_keywords:
   include:
-    # Entry level indicators (keep these)
-    - "Entry Level"
+    # PRIORITY 1: Full-time entry level (check these FIRST)
     - "New Grad"
     - "Graduate"
+    - "Entry Level"
     - "Junior"
     - "Associate"
     
-    # Internship/Co-op (keep these)
+    # PRIORITY 2: Internships/Co-ops (lower priority)
     - "Intern"
     - "Internship"
     - "Co-op"
     - "Coop"
     - "Spring 2026"
-    - "Summer 2025"
     - "Summer 2026"
     - "2026 Start"
     
@@ -103,3 +102,14 @@ commitment_keywords:
     - "Contractor"
     - "Freelance"
     - "Consultant"
+
+# Specific role types you want (optional - more precise filtering)
+target_roles:
+  - "Data Analyst"
+  - "Business Analyst"
+  - "Systems Analyst"
+  - "Business Intelligence Analyst"
+  - "Data Engineer"
+  - "Analytics Engineer"
+  - "IT Analyst"
+  - "Technical Analyst"

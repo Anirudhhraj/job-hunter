@@ -8,12 +8,14 @@ logger = setup_logger(__name__)
 
 
 class JobFilter:
-    """Filter jobs based on criteria in filters.yaml"""
+    """Filter jobs based on criteria in filters.yaml and optional resume matching."""
     
     def __init__(self):
-        """Load filter configuration."""
+        """Load filter configuration and check for resume."""
         config_path = Path(__file__).parent / "filters.yaml"
+        resume_path = Path(__file__).parent.parent.parent / "data" / "resume.pdf"
         
+        # Load YAML config
         try:
             with open(config_path, 'r') as f:
                 self.config = yaml.safe_load(f)
@@ -21,9 +23,27 @@ class JobFilter:
         except Exception as e:
             logger.error(f"Failed to load filters.yaml: {e}")
             self.config = {}
+        
+        # Check for resume and initialize matcher
+        if resume_path.exists():
+            logger.info(f"Resume found - enabling smart matching (min score: 30%)")
+            try:
+                from src.analysis.resume_matcher import ResumeMatcher
+                self.matcher = ResumeMatcher(resume_path)
+                self.use_resume_matching = True
+                self.min_match_score = 30
+            except Exception as e:
+                logger.error(f"Failed to load resume matcher: {e}")
+                logger.info("Falling back to keyword filtering")
+                self.matcher = None
+                self.use_resume_matching = False
+        else:
+            logger.info("No resume found - using keyword filtering only")
+            self.matcher = None
+            self.use_resume_matching = False
     
     def _match_any(self, text: str, keywords: list) -> bool:
-        """Check if any keyword appears in text (case-insensitive)."""
+        """Check if any keyword appears in text (CASE-INSENSITIVE)."""
         if not text or not keywords:
             return False
         
@@ -31,7 +51,7 @@ class JobFilter:
         return any(keyword.lower() in text_lower for keyword in keywords)
     
     def _location_matches(self, location: str) -> bool:
-        """Check if location is in US."""
+        """Check if location is in US - uses YML config."""
         if not location:
             return False
         
@@ -46,63 +66,72 @@ class JobFilter:
         include = location_config.get('include', [])
         return self._match_any(location, include)
     
-    def _is_entry_level_or_intern(self, title: str) -> bool:
-        """Check if title indicates entry-level or internship."""
-        entry_keywords = [
-            "Entry Level", "New Grad", "Graduate", "Junior", "Associate",
-            "Intern", "Internship", "Co-op", "Coop",
-            "Spring 2025", "Spring 2026", "Summer 2025", "Summer 2026", "Fall 2025",
-            "2025 Start", "2026 Start"
-        ]
-        return self._match_any(title, entry_keywords)
-    
     def _title_matches(self, title: str) -> bool:
-        """Check if title matches criteria."""
+        """Check if title matches criteria - uses YML config."""
         if not title:
             return False
         
         title_config = self.config.get('title_keywords', {})
         
-        # MUST exclude senior/management roles
+        # STEP 1: Check exclusions from YML (Senior, Staff, Manager, etc.)
         exclude = title_config.get('exclude', [])
         if self._match_any(title, exclude):
-            logger.debug(f"Title excluded (senior/management): {title}")
+            logger.debug(f"EXCLUDED: {title}")
             return False
         
-        # MUST be entry-level or internship
-        if not self._is_entry_level_or_intern(title):
-            logger.debug(f"Title excluded (not entry-level/intern): {title}")
-            return False
+        # STEP 2: Check inclusions from YML (Entry Level, Intern, etc.)
+        include = title_config.get('include', [])
+        if self._match_any(title, include):
+            return True
         
-        # If it's entry-level/intern and not senior, it passes
-        logger.debug(f"Title passed: {title}")
-        return True
+        # Didn't match any include keywords
+        logger.debug(f"EXCLUDED (no match): {title}")
+        return False
     
-    def should_process(self, job_data: Dict[str, Any]) -> bool:
-        """
-        Determine if a job should be processed and stored.
+    def _matches_target_role(self, title: str) -> bool:
+        """Check if title matches specific target roles (if configured)."""
+        target_roles = self.config.get('target_roles', [])
         
-        Args:
-            job_data: Job dictionary from scraper
-            
-        Returns:
-            True if job matches all criteria, False otherwise
-        """
+        # If no target roles specified, skip this check
+        if not target_roles:
+            return True
+        
+        # If target roles ARE specified, title must match one
+        return self._match_any(title, target_roles)
+    
+    def should_process(self, job_data: Dict[str, Any]):
+        """Determine if job should be saved. Returns (should_save, match_score)."""
         title = job_data.get('title', '')
         location = job_data.get('location', '')
         
-        # Check location
+        # Check location (from YML)
         if not self._location_matches(location):
-            logger.debug(f"Filtered out (location): {title} - {location}")
-            return False
+            return False, None
         
-        # Check title
+        # Check title matches entry-level criteria (from YML)
         if not self._title_matches(title):
-            logger.debug(f"Filtered out (title): {title}")
-            return False
+            return False, None
         
-        logger.info(f"Job PASSED filter: {title} at {job_data.get('company')} - {location}")
-        return True
+        # Check specific role match (from YML, if configured)
+        if not self._matches_target_role(title):
+            logger.debug(f"EXCLUDED (not target role): {title}")
+            return False, None
+        
+        # Resume matching (if enabled) - OPTIONAL ADDITIONAL FILTER
+        if self.use_resume_matching:
+            job_text = f"{title} {location} {' '.join(job_data.get('departments', []))}"
+            match_score = self.matcher.calculate_match(job_text)
+            
+            if match_score and match_score >= self.min_match_score:
+                logger.info(f"Job PASSED (score: {match_score}%): {title}")
+                return True, match_score
+            else:
+                logger.debug(f"Job filtered (score: {match_score}%): {title}")
+                return False, match_score
+        
+        # No resume - pass if all YML criteria matched
+        logger.info(f"Job PASSED: {title} at {job_data.get('company')}")
+        return True, None
 
 
 # Create singleton instance

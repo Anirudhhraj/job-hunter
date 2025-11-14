@@ -1,6 +1,6 @@
 """Database models for job storage."""
 from datetime import datetime
-from sqlalchemy import create_engine, Column, String, DateTime, Boolean, Text, Integer
+from sqlalchemy import create_engine, Column, String, DateTime, Boolean, Text, Integer, Float
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from src.config.settings import settings
@@ -13,7 +13,7 @@ class Job(Base):
     
     __tablename__ = 'jobs'
     
-    # Primary key - combination of ATS + job_id makes it unique
+    # Primary key
     id = Column(Integer, primary_key=True, autoincrement=True)
     job_id = Column(String(255), nullable=False, index=True)
     
@@ -31,12 +31,15 @@ class Job(Base):
     last_seen = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
     is_active = Column(Boolean, default=True, nullable=False)
     
+    # Resume matching
+    match_score = Column(Float, nullable=True)  # NEW: 0-100 match percentage
+    
     # Metadata (stored as JSON string)
-    departments = Column(Text)  # JSON array
-    extra_data = Column(Text)  # JSON object
+    departments = Column(Text)
+    extra_data = Column(Text)
     
     def __repr__(self):
-        return f"<Job(title='{self.title}', company='{self.company}', location='{self.location}')>"
+        return f"<Job(title='{self.title}', company='{self.company}', match={self.match_score}%)>"
 
 
 # Database engine and session

@@ -36,15 +36,18 @@ def create_job(db: Session, job_data: Dict[str, Any]) -> Job:
         url=job_data['url'],
         ats=job_data['ats'],
         departments=departments_json,
-        extra_data=metadata_json
+        extra_data=metadata_json,
+        match_score=job_data.get('match_score')  # NEW
     )
     
     db.add(job)
     db.commit()
     db.refresh(job)
     
-    logger.info(f"Created new job: {job.title} at {job.company}")
+    match_info = f" (match: {job.match_score}%)" if job.match_score else ""
+    logger.info(f"Created new job: {job.title} at {job.company}{match_info}")
     return job
+
 def update_job(db: Session, job: Job) -> Job:
     """
     Update last_seen timestamp for existing job.
