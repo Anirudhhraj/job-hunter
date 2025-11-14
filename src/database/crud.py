@@ -4,6 +4,7 @@ from typing import List, Dict, Any, Optional
 from sqlalchemy.orm import Session
 from src.database.models import Job
 from src.utils.logger import setup_logger
+from src.utils.time_utils import parse_iso_timestamp
 
 logger = setup_logger(__name__)
 
@@ -14,19 +15,13 @@ def get_job_by_url(db: Session, url: str) -> Optional[Job]:
 
 
 def create_job(db: Session, job_data: Dict[str, Any]) -> Job:
-    """
-    Create a new job in the database.
-    
-    Args:
-        db: Database session
-        job_data: Job data dictionary from scraper
-        
-    Returns:
-        Created Job object
-    """
-    # Convert lists/dicts to JSON strings
+    """Create a new job in the database."""
     departments_json = json.dumps(job_data.get('departments', []))
     metadata_json = json.dumps(job_data.get('metadata', {}))
+    
+    # Parse timestamp string to datetime object
+    posted_at_str = job_data.get('updated_at')
+    posted_at = parse_iso_timestamp(posted_at_str) if posted_at_str else None
     
     job = Job(
         job_id=job_data['job_id'],
@@ -37,7 +32,8 @@ def create_job(db: Session, job_data: Dict[str, Any]) -> Job:
         ats=job_data['ats'],
         departments=departments_json,
         extra_data=metadata_json,
-        match_score=job_data.get('match_score')  # NEW
+        match_score=job_data.get('match_score'),
+        posted_at=posted_at  # Now a datetime object
     )
     
     db.add(job)
@@ -48,17 +44,9 @@ def create_job(db: Session, job_data: Dict[str, Any]) -> Job:
     logger.info(f"Created new job: {job.title} at {job.company}{match_info}")
     return job
 
+
 def update_job(db: Session, job: Job) -> Job:
-    """
-    Update last_seen timestamp for existing job.
-    
-    Args:
-        db: Database session
-        job: Job object to update
-        
-    Returns:
-        Updated Job object
-    """
+    """Update last_seen timestamp for existing job."""
     from datetime import datetime
     job.last_seen = datetime.utcnow()
     db.commit()
@@ -67,16 +55,7 @@ def update_job(db: Session, job: Job) -> Job:
 
 
 def upsert_job(db: Session, job_data: Dict[str, Any]) -> tuple[Job, bool]:
-    """
-    Insert job if new, or update if exists.
-    
-    Args:
-        db: Database session
-        job_data: Job data dictionary from scraper
-        
-    Returns:
-        Tuple of (Job object, is_new boolean)
-    """
+    """Insert job if new, or update if exists."""
     try:
         existing_job = get_job_by_url(db, job_data['url'])
         
@@ -92,18 +71,9 @@ def upsert_job(db: Session, job_data: Dict[str, Any]) -> tuple[Job, bool]:
         db.rollback()
         raise
 
+
 def get_new_jobs_since(db: Session, company: str = None, hours: int = 24) -> List[Job]:
-    """
-    Get jobs that were first seen in the last N hours.
-    
-    Args:
-        db: Database session
-        company: Optional company filter
-        hours: Number of hours to look back
-        
-    Returns:
-        List of Job objects
-    """
+    """Get jobs that were first seen in the last N hours."""
     from datetime import datetime, timedelta
     cutoff = datetime.utcnow() - timedelta(hours=hours)
     

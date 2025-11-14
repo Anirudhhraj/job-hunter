@@ -25,6 +25,9 @@ class Settings:
     
     # Rate limiting (requests per minute per company)
     RATE_LIMIT_PER_MINUTE = 1
+
+    # Job recency settings
+    MAX_JOB_AGE_MINUTES = int(os.getenv("MAX_JOB_AGE_MINUTES", "300000"))
     
     # Database (will add later)
     DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{DATA_DIR}/jobs.db")

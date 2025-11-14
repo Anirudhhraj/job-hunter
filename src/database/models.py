@@ -30,9 +30,12 @@ class Job(Base):
     first_seen = Column(DateTime, default=datetime.utcnow, nullable=False)
     last_seen = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
     is_active = Column(Boolean, default=True, nullable=False)
+
     
     # Resume matching
-    match_score = Column(Float, nullable=True)  # NEW: 0-100 match percentage
+    match_score = Column(Float, nullable=True)  
+    posted_at = Column(DateTime, nullable=True)  # When company posted it
+
     
     # Metadata (stored as JSON string)
     departments = Column(Text)

@@ -10,6 +10,9 @@ from src.database.models import SessionLocal
 from src.database.crud import upsert_job, get_new_jobs_since
 from src.config.job_filter import job_filter
 from src.utils.logger import setup_logger
+from src.utils.time_utils import is_recent_job
+from src.config.settings import settings
+
 
 logger = setup_logger(__name__)
 
@@ -39,7 +42,12 @@ def scrape_all_companies():
                     logger.info(f"Fetched {len(jobs)} jobs from {company_name}, filtering...")
                     
                     for job_data in jobs:
-                        # FILTER BEFORE SAVING - returns (bool, score)
+                        # STEP 1: Filter by recency FIRST (posted in last 30 minutes)
+                        if not is_recent_job(job_data.get('updated_at'), max_age_minutes=settings.MAX_JOB_AGE_MINUTES):
+                            filtered_out_count += 1
+                            continue
+                        
+                        # STEP 2: Apply location/title/role filters
                         should_save, match_score = job_filter.should_process(job_data)
                         
                         if not should_save:
@@ -50,7 +58,7 @@ def scrape_all_companies():
                         if match_score is not None:
                             job_data['match_score'] = match_score
                         
-                        # Only save jobs that pass filter
+                        # Only save jobs that pass ALL filters
                         job, is_new = upsert_job(db, job_data)
                         
                         if is_new:
@@ -72,7 +80,7 @@ def scrape_all_companies():
         db.close()
 
 
-def show_new_jobs(hours=1):
+def show_new_jobs(hours=1.0):
     """Show jobs discovered in the last N hours."""
     db = SessionLocal()
     
@@ -80,15 +88,22 @@ def show_new_jobs(hours=1):
         new_jobs = get_new_jobs_since(db, hours=hours)
         
         if new_jobs:
-            print(f"\nNew jobs discovered in the last {hours} hour(s):")
+            # Dynamic message based on time
+            if hours >= 24:
+                time_str = f"{int(hours/24)} day(s)"
+            else:
+                time_str = f"{hours:.1f} hour(s)"
+            print(f"\nNew jobs discovered in the last {time_str}:")
             print("="*60)
             
             for job in new_jobs:
                 match_str = f" (Match: {job.match_score}%)" if job.match_score else ""
+                posted_str = f" Posted: {job.posted_at}" if job.posted_at else ""
                 print(f"\n{job.title}{match_str}")
                 print(f"  Company: {job.company}")
                 print(f"  Location: {job.location}")
                 print(f"  URL: {job.url}")
+                print(f" {posted_str}")
         else:
             print(f"\nNo new jobs found in the last {hours} hour(s).")
             
@@ -105,11 +120,13 @@ def main():
     print("="*60)
     print(f"New jobs saved: {new_count}")
     print(f"Updated jobs: {updated_count}")
-    print(f"Filtered out: {filtered_count}")
+    print(f"Filtered out (old or irrelevant): {filtered_count}")
     print("="*60)
     
     if new_count > 0:
-        show_new_jobs(hours=1)
+        # Show jobs from the same time window we used for filtering
+        max_age_hours = settings.MAX_JOB_AGE_MINUTES / 60
+        show_new_jobs(hours=max_age_hours)
 
 
 if __name__ == "__main__":
