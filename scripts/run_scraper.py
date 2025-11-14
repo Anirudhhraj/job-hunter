@@ -2,13 +2,13 @@
 import sys
 from pathlib import Path
 
-# Add src directory to path so we can import our modules
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.config.companies import get_companies_by_ats
 from src.scrapers.greenhouse import GreenhouseScraper
 from src.database.models import SessionLocal
 from src.database.crud import upsert_job, get_new_jobs_since
+from src.config.job_filter import job_filter
 from src.utils.logger import setup_logger
 
 logger = setup_logger(__name__)
@@ -16,14 +16,14 @@ logger = setup_logger(__name__)
 
 def scrape_all_companies():
     """Scrape jobs from all configured companies and store in database."""
-    logger.info("Starting job scraper...")
+    logger.info("Starting job scraper with filtering enabled...")
     
     db = SessionLocal()
     new_jobs_count = 0
     updated_jobs_count = 0
+    filtered_out_count = 0
     
     try:
-        # Get all Greenhouse companies
         greenhouse_companies = get_companies_by_ats('greenhouse')
         logger.info(f"Found {len(greenhouse_companies)} Greenhouse companies to scrape")
         
@@ -36,9 +36,15 @@ def scrape_all_companies():
                 jobs = scraper.fetch_jobs()
                 
                 if jobs:
-                    logger.info(f"Processing {len(jobs)} jobs from {company_name}")
+                    logger.info(f"Fetched {len(jobs)} jobs from {company_name}, filtering...")
                     
                     for job_data in jobs:
+                        # FILTER BEFORE SAVING
+                        if not job_filter.should_process(job_data):
+                            filtered_out_count += 1
+                            continue
+                        
+                        # Only save jobs that pass filter
                         job, is_new = upsert_job(db, job_data)
                         
                         if is_new:
@@ -52,15 +58,15 @@ def scrape_all_companies():
                 logger.error(f"Failed to scrape {company_name}: {e}")
                 continue
         
-        logger.info(f"Scraping complete! New: {new_jobs_count}, Updated: {updated_jobs_count}")
+        logger.info(f"Scraping complete! New: {new_jobs_count}, Updated: {updated_jobs_count}, Filtered: {filtered_out_count}")
         
-        return new_jobs_count, updated_jobs_count
+        return new_jobs_count, updated_jobs_count, filtered_out_count
         
     finally:
         db.close()
 
 
-def show_new_jobs(hours=24):
+def show_new_jobs(hours=1):
     """Show jobs discovered in the last N hours."""
     db = SessionLocal()
     
@@ -68,7 +74,7 @@ def show_new_jobs(hours=24):
         new_jobs = get_new_jobs_since(db, hours=hours)
         
         if new_jobs:
-            print(f"\nJobs discovered in the last {hours} hours:")
+            print(f"\nNew jobs discovered in the last {hours} hour(s):")
             print("="*60)
             
             for job in new_jobs:
@@ -76,9 +82,8 @@ def show_new_jobs(hours=24):
                 print(f"  Company: {job.company}")
                 print(f"  Location: {job.location}")
                 print(f"  URL: {job.url}")
-                print(f"  First seen: {job.first_seen}")
         else:
-            print(f"\nNo new jobs found in the last {hours} hours.")
+            print(f"\nNo new jobs found in the last {hours} hour(s).")
             
     finally:
         db.close()
@@ -86,17 +91,16 @@ def show_new_jobs(hours=24):
 
 def main():
     """Main entry point."""
-    new_count, updated_count = scrape_all_companies()
+    new_count, updated_count, filtered_count = scrape_all_companies()
     
-    # Print summary
     print("\n" + "="*60)
     print(f"SCRAPING SUMMARY")
     print("="*60)
-    print(f"New jobs: {new_count}")
+    print(f"New jobs saved: {new_count}")
     print(f"Updated jobs: {updated_count}")
+    print(f"Filtered out: {filtered_count}")
     print("="*60)
     
-    # Show new jobs from last 1 hours
     if new_count > 0:
         show_new_jobs(hours=1)
 
