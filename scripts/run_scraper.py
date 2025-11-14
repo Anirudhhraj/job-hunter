@@ -12,6 +12,7 @@ from src.config.job_filter import job_filter
 from src.utils.logger import setup_logger
 from src.utils.time_utils import is_recent_job
 from src.config.settings import settings
+from src.notifications.telegram_notifier import send_telegram_notification
 
 
 logger = setup_logger(__name__)
@@ -124,6 +125,17 @@ def main():
     print("="*60)
     
     if new_count > 0:
+        db = SessionLocal()
+        try:
+            max_age_hours = settings.MAX_JOB_AGE_MINUTES / 60
+            new_jobs = get_new_jobs_since(db, hours=max_age_hours)
+        
+            # Send Telegram notification
+            send_telegram_notification(new_jobs)
+        
+            show_new_jobs(hours=max_age_hours)
+        finally:
+            db.close()
         # Show jobs from the same time window we used for filtering
         max_age_hours = settings.MAX_JOB_AGE_MINUTES / 60
         show_new_jobs(hours=max_age_hours)
