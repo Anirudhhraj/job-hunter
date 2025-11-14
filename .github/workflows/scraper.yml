@@ -35,17 +35,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       
-      - name: Restore database from cache
-        uses: actions/cache/restore@v3
-        with:
-          path: data/jobs.db
-          key: jobs-db
-          restore-keys: jobs-db
-      
       - name: Run job scraper
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python scripts/run_scraper.py
