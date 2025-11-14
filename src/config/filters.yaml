@@ -1,0 +1,115 @@
+# Job filtering criteria - only jobs matching these will be saved
+
+# Location filters (case-insensitive, partial match)
+# Location filters (case-insensitive, partial match)
+locations:
+  include:
+    - "United States"
+    - "US"
+    - "USA"
+    - "Remote"
+    - "Nationwide"
+    # Specific US locations
+    - "California"
+    - "New York"
+    - "San Francisco"
+    - "Seattle"
+    - "Mountain View"
+    - "NYC"
+  exclude:
+    # Non-US countries/regions
+    - "UK"
+    - "United Kingdom"
+    - "London"
+    - "Europe"
+    - "Canada"
+    - "EMEA"
+    - "Singapore"
+    - "Australia"
+    - "Denmark"
+    - "Aarhus"
+    - "Dublin"
+    - "Berlin"
+    - "Paris"
+    - "Tokyo"
+
+# Title keywords (case-insensitive, partial match)
+title_keywords:
+  include:
+    # PRIORITY 1: Full-time entry level (check these FIRST)
+    - "New Grad"
+    - "Graduate"
+    - "Entry Level"
+    - "Junior"
+    - "Associate"
+    
+    # PRIORITY 2: Internships/Co-ops (lower priority)
+    - "Intern"
+    - "Internship"
+    - "Co-op"
+    - "Coop"
+    - "Spring 2026"
+    - "Summer 2026"
+    - "2026 Start"
+    
+    # Relevant roles - keep broad since you have MS in Info Systems
+    - "Software Engineer"
+    - "Data"
+    - "Analytics"
+    - "Analyst"
+    - "Developer"
+    - "Engineer"
+    - "Information Systems"
+    - "Business Technology"
+    - "Technical"
+    
+  exclude:
+    # Senior positions
+    - "Senior"
+    - "Sr."
+    - "Staff"
+    - "Principal"
+    - "Lead"
+    - "Director"
+    - "VP"
+    - "Chief"
+    - "Head of"
+    - "Manager"
+    - "Architect"
+    
+    # Unrelated roles
+    - "Sales"
+    - "Marketing"
+    - "Recruiter"
+    - "HR"
+    - "Legal"
+    - "Finance"
+    - "Accounting"
+
+# Job type/commitment (only full-time or internships)
+commitment_keywords:
+  include:
+    - "Full-time"
+    - "Full Time"
+    - "Permanent"
+    - "Internship"
+    - "Co-op"
+    - "Coop"
+  exclude:
+    - "Part-time"
+    - "Part Time"
+    - "Contract"
+    - "Contractor"
+    - "Freelance"
+    - "Consultant"
+
+# Specific role types you want (optional - more precise filtering)
+target_roles:
+  - "Data Analyst"
+  - "Business Analyst"
+  - "Systems Analyst"
+  - "Business Intelligence Analyst"
+  - "Data Engineer"
+  - "Analytics Engineer"
+  - "IT Analyst"
+  - "Technical Analyst"

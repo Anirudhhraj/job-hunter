@@ -1,0 +1,86 @@
+# List of companies to monitor for job postings
+# Only includes companies confirmed to use Greenhouse
+
+companies:
+  # AI/ML Companies
+  anthropic:
+    ats: greenhouse
+    identifier: anthropic
+    
+  deepmind:
+    ats: greenhouse
+    identifier: deepmind
+    
+  # Fintech
+  stripe:
+    ats: greenhouse
+    identifier: stripe
+    
+  # Big Tech/Data
+  databricks:
+    ats: greenhouse
+    identifier: databricks
+    
+  # SaaS/Productivity
+  duolingo:
+    ats: greenhouse
+    identifier: duolingo
+    
+  airtable:
+    ats: greenhouse
+    identifier: airtable
+    
+  # E-commerce/Food
+  hellofresh:
+    ats: greenhouse
+    identifier: hellofresh
+    
+  # Autonomous/Hardware
+  aurora:
+    ats: greenhouse
+    identifier: aurorainnovation
+    
+  # Developer Tools
+  gitlab:
+    ats: greenhouse
+    identifier: gitlab
+    
+  # Data/Analytics
+  datadog:
+    ats: greenhouse
+    identifier: datadog
+    
+  # Design/Collab
+  figma:
+    ats: greenhouse
+    identifier: figma
+    
+  # Gaming
+  roblox:
+    ats: greenhouse
+    identifier: roblox
+    
+  discord:
+    ats: greenhouse
+    identifier: discord
+    
+  # Fintech
+  chime:
+    ats: greenhouse
+    identifier: chime
+    
+  robinhood:
+    ats: greenhouse
+    identifier: robinhood
+    
+  # Social
+  pinterest:
+    ats: greenhouse
+    identifier: pinterest
+    
+  reddit:
+    ats: greenhouse
+    identifier: reddit
+
+# Working companies: 17 out of 28 tested
+# This gives you a solid base of verified companies
