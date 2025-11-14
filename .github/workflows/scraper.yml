@@ -1,0 +1,54 @@
+name: Job Scraper
+
+on:
+  schedule:
+    # Peak times (Mon-Fri 9am-3pm EST) - every 10 minutes
+    - cron: '*/10 13-19 * * 1-5'  # 9am-3pm EST = 1pm-7pm UTC
+    
+    # Off-peak weekdays (Mon-Fri, outside 9am-3pm) - every 60 minutes
+    - cron: '0 0-12,20-23 * * 1-5'  # Before 9am and after 3pm EST
+  
+  workflow_dispatch:  # Manual trigger button
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Restore database from cache
+        uses: actions/cache/restore@v3
+        with:
+          path: data/jobs.db
+          key: jobs-db-${{ github.sha }}
+          restore-keys: |
+            jobs-db-
+      
+      - name: Run job scraper
+        env:
+          MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
+          LOG_LEVEL: INFO
+        run: python scripts/run_scraper.py
+      
+      - name: Save database to cache
+        uses: actions/cache/save@v3
+        if: always()
+        with:
+          path: data/jobs.db
+          key: jobs-db-${{ github.sha }}
