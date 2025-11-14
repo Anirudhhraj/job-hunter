@@ -1,4 +1,4 @@
-# Verified working companies - 26 Greenhouse + 10 Ashby = 36 total
+# Verified working companies - 103 total across 5 ATS platforms
 
 companies:
   # === GREENHOUSE COMPANIES ===
@@ -99,6 +99,243 @@ companies:
     ats: greenhouse
     identifier: aurorainnovation
   
+  # === NEW GREENHOUSE COMPANIES (Top 50) ===
+  
+  # Infrastructure/Cloud (534 jobs)
+  cloudflare:
+    ats: greenhouse
+    identifier: cloudflare
+  
+  # Autonomous Vehicles (247 jobs)
+  waymo:
+    ats: greenhouse
+    identifier: waymo
+  
+  # Customer Engagement (197 jobs)
+  intercom:
+    ats: greenhouse
+    identifier: intercom
+  
+  # Fintech (184 jobs)
+  affirm:
+    ats: greenhouse
+    identifier: affirm
+  
+  # Biotech (146 jobs)
+  natera:
+    ats: greenhouse
+    identifier: natera
+  
+  # Fintech (141 jobs)
+  brex:
+    ats: greenhouse
+    identifier: brex
+  
+  # Data Integration (136 jobs)
+  fivetran:
+    ats: greenhouse
+    identifier: fivetran
+  
+  # Fintech (134 jobs)
+  sofi:
+    ats: greenhouse
+    identifier: sofi
+  
+  # Healthcare (123 jobs)
+  oscar:
+    ats: greenhouse
+    identifier: oscar
+  
+  # Autonomous Delivery (103 jobs)
+  nuro:
+    ats: greenhouse
+    identifier: nuro
+  
+  # Productivity (103 jobs)
+  clickup:
+    ats: greenhouse
+    identifier: clickup
+  
+  # Education (93 jobs)
+  udemy:
+    ats: greenhouse
+    identifier: udemy
+  
+  # Productivity (84 jobs)
+  smartsheet:
+    ats: greenhouse
+    identifier: smartsheet
+  
+  # Developer Platform (84 jobs)
+  vercel:
+    ats: greenhouse
+    identifier: vercel
+  
+  # Database (79 jobs)
+  redis:
+    ats: greenhouse
+    identifier: redis
+  
+  # Payroll/HR (79 jobs)
+  gusto:
+    ats: greenhouse
+    identifier: gusto
+  
+  # HR/Benefits (74 jobs)
+  justworks:
+    ats: greenhouse
+    identifier: justworks
+  
+  # B2B Marketplace (71 jobs)
+  faire:
+    ats: greenhouse
+    identifier: faire
+  
+  # Crypto Exchange (69 jobs)
+  gemini:
+    ats: greenhouse
+    identifier: gemini
+  
+  # Autonomous Vehicles (69 jobs)
+  motional:
+    ats: greenhouse
+    identifier: motional
+  
+  # Crypto Custody (67 jobs)
+  bitgo:
+    ats: greenhouse
+    identifier: bitgo
+  
+  # Autonomous Trucking (65 jobs)
+  kodiak:
+    ats: greenhouse
+    identifier: kodiak
+  
+  # Streaming/Gaming (55 jobs)
+  twitch:
+    ats: greenhouse
+    identifier: twitch
+  
+  # Professional Network (53 jobs)
+  linkedin:
+    ats: greenhouse
+    identifier: linkedin
+  
+  # Banking (50 jobs - Ashby duplicate, keeping Greenhouse)
+  mercury-gh:
+    ats: greenhouse
+    identifier: mercury
+  
+  # Product Analytics (45 jobs)
+  amplitude:
+    ats: greenhouse
+    identifier: amplitude
+  
+  # Project Management (43 jobs)
+  wrike:
+    ats: greenhouse
+    identifier: wrike
+  
+  # Product Experience (43 jobs)
+  pendo:
+    ats: greenhouse
+    identifier: pendo
+  
+  # Product Analytics (41 jobs)
+  mixpanel:
+    ats: greenhouse
+    identifier: mixpanel
+  
+  # Feature Flags (40 jobs)
+  launchdarkly:
+    ats: greenhouse
+    identifier: launchdarkly
+  
+  # Education (37 jobs)
+  coursera:
+    ats: greenhouse
+    identifier: coursera
+  
+  # Education/Data Science (33 jobs)
+  datacamp:
+    ats: greenhouse
+    identifier: datacamp
+  
+  # HR/Culture (31 jobs)
+  cultureamp:
+    ats: greenhouse
+    identifier: cultureamp
+  
+  # CDN/Edge (30 jobs)
+  fastly:
+    ats: greenhouse
+    identifier: fastly
+  
+  # ATS Platform (30 jobs - meta!)
+  greenhouse:
+    ats: greenhouse
+    identifier: greenhouse
+  
+  # Wealth Management (26 jobs)
+  betterment:
+    ats: greenhouse
+    identifier: betterment
+  
+  # Sales Engagement (26 jobs)
+  salesloft:
+    ats: greenhouse
+    identifier: salesloft
+  
+  # Micromobility (22 jobs)
+  spin:
+    ats: greenhouse
+    identifier: spin
+  
+  # Cloud Infrastructure (22 jobs)
+  vultr:
+    ats: greenhouse
+    identifier: vultr
+  
+  # Distributed SQL (22 jobs)
+  yugabyte:
+    ats: greenhouse
+    identifier: yugabyte
+  
+  # Password Manager (22 jobs)
+  dashlane:
+    ats: greenhouse
+    identifier: dashlane
+  
+  # Education (22 jobs)
+  udacity:
+    ats: greenhouse
+    identifier: udacity
+  
+  # Video Editing (18 jobs)
+  descript:
+    ats: greenhouse
+    identifier: descript
+  
+  # Sneaker Marketplace (16 jobs)
+  stockx:
+    ats: greenhouse
+    identifier: stockx
+  
+  # Password Manager (13 jobs)
+  lastpass:
+    ats: greenhouse
+    identifier: lastpass
+  
+  # Crypto Tax (12 jobs)
+  taxbit:
+    ats: greenhouse
+    identifier: taxbit
+  
+  # Application Security (12 jobs)
+  veracode:
+    ats: greenhouse
+    identifier: veracode
+  
   # === ASHBY COMPANIES ===
   
   # Fintech/AI
@@ -126,7 +363,7 @@ companies:
     ats: ashby
     identifier: warp
 
-# === SMARTRECRUITERS COMPANIES ===
+  # === SMARTRECRUITERS COMPANIES ===
   
   visa:
     ats: smartrecruiters
@@ -140,7 +377,7 @@ companies:
     ats: smartrecruiters
     identifier: equinox
 
-# === RECRUITEE COMPANIES ===
+  # === RECRUITEE COMPANIES ===
   
   bunq:
     ats: recruitee
@@ -169,3 +406,275 @@ companies:
   roblox-recruitee:
     ats: recruitee
     identifier: roblox
+
+  # === LEVER COMPANIES ===
+  
+  gopuff:
+    ats: lever
+    identifier: gopuff
+  
+  binance:
+    ats: lever
+    identifier: binance
+  
+  zoox:
+    ats: lever
+    identifier: zoox
+  
+  spotify:
+    ats: lever
+    identifier: spotify
+  
+  plaid:
+    ats: lever
+    identifier: plaid
+  
+  color:
+    ats: lever
+    identifier: color
+  
+  wealthfront:
+    ats: lever
+    identifier: wealthfront
+  
+  logrocket:
+    ats: lever
+    identifier: logrocket
+  
+  alloy:
+    ats: lever
+    identifier: alloy
+  
+  signal:
+    ats: lever
+    identifier: signal
+  
+  clubhouse:
+    ats: lever
+    identifier: clubhouse
+
+  # === TOP 40 ASHBY COMPANIES (1,728 jobs) ===
+
+  # AI/ML - Tier 1 (431 jobs)
+  openai:
+    ats: ashby
+    identifier: openai
+  
+  # Global HR/Payroll (227 jobs)
+  deel:
+    ats: ashby
+    identifier: deel
+  
+  # Productivity (128 jobs)
+  notion:
+    ats: ashby
+    identifier: notion
+  
+  # GPU Cloud (101 jobs)
+  lambda:
+    ats: ashby
+    identifier: lambda
+  
+  # AI/ML - Enterprise (88 jobs)
+  cohere:
+    ats: ashby
+    identifier: cohere
+  
+  # AI Video (69 jobs)
+  synthesia:
+    ats: ashby
+    identifier: synthesia
+  
+  # AI Voice (67 jobs)
+  elevenlabs:
+    ats: ashby
+    identifier: elevenlabs
+  
+  # ATS Platform (55 jobs - meta!)
+  ashby:
+    ats: ashby
+    identifier: ashby
+  
+  # Semantic Layer (40 jobs)
+  cube:
+    ats: ashby
+    identifier: cube
+  
+  # Code Security (40 jobs)
+  semgrep:
+    ats: ashby
+    identifier: semgrep
+  
+  # Crypto Hardware (30 jobs)
+  ledger:
+    ats: ashby
+    identifier: ledger
+  
+  # Sales Automation (29 jobs)
+  qualified:
+    ats: ashby
+    identifier: qualified
+  
+  # Publishing Platform (27 jobs)
+  substack:
+    ats: ashby
+    identifier: substack
+  
+  # Product Analytics (21 jobs)
+  posthog:
+    ats: ashby
+    identifier: posthog
+  
+  # Banking Infrastructure (20 jobs)
+  column:
+    ats: ashby
+    identifier: column
+  
+  # Email Outreach (20 jobs)
+  lemlist:
+    ats: ashby
+    identifier: lemlist
+  
+  # Serverless Compute (18 jobs)
+  modal:
+    ats: ashby
+    identifier: modal
+  
+  # Banking-as-a-Service (18 jobs)
+  unit:
+    ats: ashby
+    identifier: unit
+  
+  # Fraud Prevention (18 jobs)
+  sardine:
+    ats: ashby
+    identifier: sardine
+  
+  # Global HR (18 jobs)
+  oyster:
+    ats: ashby
+    identifier: oyster
+  
+  # Payments Infrastructure (17 jobs)
+  primer:
+    ats: ashby
+    identifier: primer
+  
+  # Cloud Platform (17 jobs)
+  render:
+    ats: ashby
+    identifier: render
+  
+  # Secrets Management (17 jobs)
+  infisical:
+    ats: ashby
+    identifier: infisical
+  
+  # Crypto Tax (16 jobs)
+  cointracker:
+    ats: ashby
+    identifier: cointracker
+  
+  # Project Management (16 jobs)
+  linear:
+    ats: ashby
+    identifier: linear
+  
+  # CRM (16 jobs)
+  attio:
+    ats: ashby
+    identifier: attio
+  
+  # Productivity/Calendar (16 jobs)
+  motion:
+    ats: ashby
+    identifier: motion
+  
+  # AI Characters (14 jobs)
+  character:
+    ats: ashby
+    identifier: character
+  
+  # Blockchain Infrastructure (13 jobs)
+  quicknode:
+    ats: ashby
+    identifier: quicknode
+  
+  # Pricing/Billing (12 jobs)
+  stigg:
+    ats: ashby
+    identifier: stigg
+  
+  # Security (11 jobs)
+  socket:
+    ats: ashby
+    identifier: socket
+  
+  # Health Tech (11 jobs)
+  sequence:
+    ats: ashby
+    identifier: sequence
+  
+  # BI Tool (10 jobs)
+  omni:
+    ats: ashby
+    identifier: omni
+  
+  # Email API (9 jobs)
+  resend:
+    ats: ashby
+    identifier: resend
+  
+  # Cloud Platform (8 jobs)
+  railway:
+    ats: ashby
+    identifier: railway
+  
+  # Serverless Postgres (8 jobs)
+  neon:
+    ats: ashby
+    identifier: neon
+  
+  # Project Management (8 jobs)
+  plane:
+    ats: ashby
+    identifier: plane
+  
+  # AI Video (7 jobs)
+  runway:
+    ats: ashby
+    identifier: runway
+  
+  # Auth Platform (6 jobs)
+  clerk:
+    ats: ashby
+    identifier: clerk
+  
+  # Collaborative Notebooks (6 jobs)
+  deepnote:
+    ats: ashby
+    identifier: deepnote
+
+  # === ADDITIONAL SMARTRECRUITERS COMPANIES ===
+  
+  dominos:
+    ats: smartrecruiters
+    identifier: dominos
+  
+  abbvie:
+    ats: smartrecruiters
+    identifier: abbvie
+  
+  accor:
+    ats: smartrecruiters
+    identifier: accor
+  
+  colliers:
+    ats: smartrecruiters
+    identifier: colliers
+
+# === ADDITIONAL RECRUITEE COMPANIES ===
+  
+  nimble:
+    ats: recruitee
+    identifier: nimble

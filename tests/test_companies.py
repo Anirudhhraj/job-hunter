@@ -9,6 +9,8 @@ from src.scrapers.ashby import AshbyScraper
 from src.scrapers.smartrecruiters import SmartRecruitersScraper
 from src.scrapers.recruitee import RecruiteeScraper
 import requests
+from src.scrapers.lever import LeverScraper  
+
 
 # ANSI color codes
 GREEN = '\033[92m'
@@ -52,6 +54,15 @@ def test_recruitee_api(identifier):
         return response.status_code == 200
     except:
         return False
+    
+def test_lever_api(identifier):
+    """Test if Lever API endpoint exists."""
+    url = f"https://api.lever.co/v0/postings/{identifier}"
+    try:
+        response = requests.get(url, timeout=10)
+        return response.status_code == 200
+    except:
+        return False
 
 
 def test_all_companies():
@@ -78,6 +89,9 @@ def test_all_companies():
             api_works = test_smartrecruiters_api(identifier)
         elif ats_type == 'recruitee':
             api_works = test_recruitee_api(identifier)
+        elif ats_type == 'lever':
+            api_works = test_lever_api(identifier)
+
         else:
             print(f"{RED}✗ FAIL{RESET} {name}: Unknown ATS type '{ats_type}'")
             broken.append(name)
@@ -98,6 +112,8 @@ def test_all_companies():
                 scraper = SmartRecruitersScraper(identifier)
             elif ats_type == 'recruitee':
                 scraper = RecruiteeScraper(identifier)
+            elif ats_type == 'lever':
+                scraper = LeverScraper(identifier)
             
             jobs = scraper.fetch_jobs()
             working.append(name)

@@ -1,12 +1,14 @@
-"""Main script to run the job scraper."""
+"""Main script to run the job scraper with parallel processing."""
 import sys
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.config.companies import get_companies_by_ats
 from src.scrapers.greenhouse import GreenhouseScraper
 from src.scrapers.ashby import AshbyScraper
+from src.scrapers.lever import LeverScraper
 from src.database.models import SessionLocal
 from src.database.crud import upsert_job, get_new_jobs_since
 from src.config.job_filter import job_filter
@@ -20,9 +22,40 @@ from src.notifications.telegram_notifier import send_telegram_notification
 logger = setup_logger(__name__)
 
 
+def scrape_single_company(company):
+    """
+    Scrape jobs from a single company.
+    Returns tuple: (company_name, jobs_list, error_message)
+    """
+    company_name = company['name']
+    identifier = company['identifier']
+    ats_type = company['ats']
+    
+    try:
+        # Select scraper based on ATS type
+        if ats_type == 'greenhouse':
+            scraper = GreenhouseScraper(identifier)
+        elif ats_type == 'ashby':
+            scraper = AshbyScraper(identifier)
+        elif ats_type == 'smartrecruiters':
+            scraper = SmartRecruitersScraper(identifier)
+        elif ats_type == 'recruitee':
+            scraper = RecruiteeScraper(identifier)
+        elif ats_type == 'lever':
+            scraper = LeverScraper(identifier)
+        else:
+            return company_name, [], f"Unknown ATS type '{ats_type}'"
+        
+        jobs = scraper.fetch_jobs()
+        return company_name, jobs or [], None
+        
+    except Exception as e:
+        return company_name, [], str(e)
+
+
 def scrape_all_companies():
-    """Scrape jobs from all configured companies and store in database."""
-    logger.info("Starting job scraper with filtering enabled...")
+    """Scrape jobs from all configured companies in parallel."""
+    logger.info("Starting parallel job scraper with filtering enabled...")
     
     db = SessionLocal()
     new_jobs_count = 0
@@ -30,30 +63,33 @@ def scrape_all_companies():
     filtered_out_count = 0
     
     try:
-        # Get all companies (both Greenhouse and Ashby)
-        all_companies = get_companies_by_ats('greenhouse') + get_companies_by_ats('ashby')+get_companies_by_ats('smartrecruiters')+get_companies_by_ats('recruitee')
+        # Get all companies
+        all_companies = (
+            get_companies_by_ats('greenhouse') + 
+            get_companies_by_ats('ashby') +
+            get_companies_by_ats('smartrecruiters') +
+            get_companies_by_ats('recruitee') +
+            get_companies_by_ats('lever')
+        )
         logger.info(f"Found {len(all_companies)} companies to scrape")
         
-        for company in all_companies:
-            company_name = company['name']
-            identifier = company['identifier']
-            ats_type = company['ats']
+        # Scrape companies in parallel (20 workers - optimized for GitHub Actions 2-core runner)
+        # I/O-bound tasks can handle 10x CPU cores safely
+        with ThreadPoolExecutor(max_workers=20) as executor:
+            # Submit all scraping tasks
+            future_to_company = {
+                executor.submit(scrape_single_company, company): company 
+                for company in all_companies
+            }
             
-            try:
-                # Select scraper based on ATS type
-                if ats_type == 'greenhouse':
-                    scraper = GreenhouseScraper(identifier)
-                elif ats_type == 'ashby':
-                    scraper = AshbyScraper(identifier)
-                elif ats_type == 'smartrecruiters':
-                    scraper = SmartRecruitersScraper(identifier)
-                elif ats_type == 'recruitee':
-                    scraper = RecruiteeScraper(identifier)
-                else:
-                    logger.warning(f"Unknown ATS type '{ats_type}' for {company_name}")
-                    continue
+            # Process results as they complete
+            for future in as_completed(future_to_company):
+                company = future_to_company[future]
+                company_name, jobs, error = future.result()
                 
-                jobs = scraper.fetch_jobs()
+                if error:
+                    logger.error(f"Failed to scrape {company_name}: {error}")
+                    continue
                 
                 if jobs:
                     logger.info(f"Fetched {len(jobs)} jobs from {company_name}, filtering...")
@@ -84,10 +120,6 @@ def scrape_all_companies():
                             updated_jobs_count += 1
                 else:
                     logger.warning(f"No jobs found for {company_name}")
-                    
-            except Exception as e:
-                logger.error(f"Failed to scrape {company_name}: {e}")
-                continue
         
         logger.info(f"Scraping complete! New: {new_jobs_count}, Updated: {updated_jobs_count}, Filtered: {filtered_out_count}")
         
