@@ -1,22 +1,37 @@
 """Time utilities for job recency filtering."""
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from src.utils.logger import setup_logger
 
 logger = setup_logger(__name__)
 
 
 def parse_iso_timestamp(timestamp_str):
-    """Parse ISO format timestamp from API."""
+    """Parse ISO format timestamp from API (handles multiple formats)."""
     if not timestamp_str:
         return None
     
     try:
-        # Handle both formats: with/without milliseconds
-        if '.' in timestamp_str:
-            return datetime.fromisoformat(timestamp_str.replace('Z', '+00:00'))
+        # Format 1: ISO with 'Z' suffix (2025-11-14T12:00:00Z)
+        if timestamp_str.endswith('Z'):
+            timestamp_str = timestamp_str[:-1] + '+00:00'
+            dt = datetime.fromisoformat(timestamp_str)
+        
+        # Format 2: Space-separated with 'UTC' suffix (2025-11-12 10:14:01 UTC)
+        elif ' UTC' in timestamp_str:
+            timestamp_str = timestamp_str.replace(' UTC', '')
+            dt = datetime.strptime(timestamp_str, '%Y-%m-%d %H:%M:%S')
+        
+        # Format 3: ISO with timezone offset (2025-11-12T20:50:33-05:00)
         else:
-            return datetime.fromisoformat(timestamp_str.replace('Z', '+00:00'))
-    except Exception as e:
+            dt = datetime.fromisoformat(timestamp_str)
+        
+        # Convert to UTC and make timezone-naive for consistent comparison
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(timezone.utc).replace(tzinfo=None)
+        
+        return dt
+        
+    except (ValueError, AttributeError) as e:
         logger.warning(f"Failed to parse timestamp {timestamp_str}: {e}")
         return None
 
@@ -39,10 +54,7 @@ def is_recent_job(updated_at_str, max_age_minutes=30):
     if not posted_time:
         return True  # Parse failed, assume new
     
-    # Make posted_time timezone-naive for comparison
-    if posted_time.tzinfo:
-        posted_time = posted_time.replace(tzinfo=None)
-    
+    # Calculate age (posted_time is already timezone-naive UTC)
     age = datetime.utcnow() - posted_time
     is_recent = age <= timedelta(minutes=max_age_minutes)
     
