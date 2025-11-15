@@ -24,10 +24,8 @@ jobs:
       - name: Check if any new jobs exist
         id: check_jobs
         run: |
-          # Combine all job ID files
           cat new-job-ids-* > all_job_ids.txt 2>/dev/null || echo "" > all_job_ids.txt
           
-          # Check if file has content
           if [ -s all_job_ids.txt ]; then
             echo "has_jobs=true" >> $GITHUB_OUTPUT
             echo "Found new jobs to tailor"
@@ -50,7 +48,7 @@ jobs:
         if: steps.check_jobs.outputs.has_jobs == 'true'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python scripts/tailor_resumes.py all_job_ids.txt

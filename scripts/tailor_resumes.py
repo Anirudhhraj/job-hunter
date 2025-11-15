@@ -9,8 +9,9 @@ from src.database.models import SessionLocal
 from src.database.crud import get_new_jobs_since
 from src.utils.description_fetcher import fetch_job_description
 from src.utils.logger import setup_logger
-from anthropic import Anthropic
+import google.generativeai as genai
 import requests
+
 
 logger = setup_logger(__name__)
 
@@ -28,19 +29,27 @@ def load_latex_resume():
 
 
 def tailor_latex_resume(job_title, company, description, latex_resume):
-    """Tailor LaTeX resume using Claude."""
+    """Tailor LaTeX resume using Google Gemini."""
     
-    client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+    # Configure Gemini
+    api_key = os.environ.get("GOOGLE_API_KEY")
+    if not api_key:
+        logger.error("GOOGLE_API_KEY not set")
+        return None
+    
+    genai.configure(api_key=api_key)
+    model = genai.GenerativeModel('gemini-2.5-flash')
     
     prompt = f"""Tailor this LaTeX resume for the job. Preserve ALL formatting commands.
 
 CRITICAL RULES:
-1. Keep ALL \\commands, \\begin, \\end, structure unchanged
+1. Keep ALL \\commands, \\begin, \\end, structure EXACTLY as is
 2. ONLY modify text content inside sections
 3. NEVER fabricate skills or experience
 4. Use job description keywords naturally in existing bullet points
 5. Keep bullet points concise and impactful
 6. Return COMPLETE LaTeX code ready to compile
+7. Do NOT add any explanations or markdown - ONLY the LaTeX code
 
 Job: {job_title} at {company}
 
@@ -50,21 +59,25 @@ Job Description:
 Current LaTeX Resume:
 {latex_resume}
 
-Return only the modified LaTeX code, no explanations:"""
+Return ONLY the modified LaTeX code with no preamble or explanation:"""
     
     try:
-        response = client.messages.create(
-            model="claude-3-haiku-20240307",
-            max_tokens=3000,
-            messages=[{"role": "user", "content": prompt}]
-        )
+        response = model.generate_content(prompt)
         
-        return response.content[0].text
+        # Extract text from response
+        tailored = response.text.strip()
+        
+        # Remove markdown code blocks if Gemini added them
+        if tailored.startswith('```'):
+            # Remove first line (```latex or ```)
+            lines = tailored.split('\n')
+            tailored = '\n'.join(lines[1:-1]) if lines[-1].strip() == '```' else '\n'.join(lines[1:])
+        
+        return tailored
         
     except Exception as e:
-        logger.error(f"Claude API error: {e}")
+        logger.error(f"Gemini API error: {e}")
         return None
-
 
 def send_latex_file_to_telegram(job, tailored_latex):
     """Send tailored LaTeX file via Telegram."""
@@ -156,9 +169,9 @@ def main():
     logger.info(f"Found {len(job_ids)} jobs to tailor: {job_ids}")
     
     # Check for API key
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        logger.error("ANTHROPIC_API_KEY not set")
-        print("ERROR: ANTHROPIC_API_KEY not configured")
+    if not os.environ.get("GOOGLE_API_KEY"):
+        logger.error("GOOGLE_API_KEY not set")
+        print("ERROR: GOOGLE_API_KEY not configured")
         sys.exit(1)
     
     # Load resume
