@@ -1,0 +1,165 @@
+\documentclass[letterpaper,10pt]{article}
+\renewcommand{\rmdefault}{ptm}
+\renewcommand{\sfdefault}{phv}
+\usepackage{setspace}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{graphicx}
+
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+\RequirePackage{tikz}
+\RequirePackage{xcolor}
+\RequirePackage{fontawesome}
+\usepackage{tikz}
+\usetikzlibrary{svg.path}
+
+\definecolor{cvblue}{HTML}{0E5484}
+\definecolor{black}{HTML}{130810}
+\definecolor{darkcolor}{HTML}{0F4539}
+\definecolor{cvgreen}{HTML}{3BD80D}
+\definecolor{taggreen}{HTML}{00E278}
+\definecolor{SlateGrey}{HTML}{2E2E2E}
+\definecolor{LightGrey}{HTML}{666666}
+\colorlet{name}{black}
+\colorlet{tagline}{darkcolor}
+\colorlet{heading}{darkcolor}
+\colorlet{headingrule}{cvblue}
+\colorlet{accent}{darkcolor}
+\colorlet{emphasis}{SlateGrey}
+\colorlet{body}{LightGrey}
+
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\LARGE\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-6pt}]
+
+\addtolength{\oddsidemargin}{-0.7in}
+\addtolength{\evensidemargin}{-0.7in}
+\addtolength{\textwidth}{1.4in}
+\addtolength{\topmargin}{-0.9in}
+\addtolength{\textheight}{1.8in}
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{\large#1} & \textbf{\large #2} \\
+      \text{\large#3} & \text{\large #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textit{#2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.1in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.2in]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+\renewcommand{\normalsize}{\fontsize{11.5}{14}\selectfont}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\huge Anirudh Raj} \\[0.1cm]
+     \, (857) 413-1028 \, | \, \href{mailto: raj.anir@northeastern.edu}{ raj.anir@northeastern.edu} \, | \, \href{https://www.linkedin.com/in/anirudhraj2000/}{LinkedIn} \, | \,
+     \href{https://github.com/Anirudhhraj}{Github}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{EDUCATION}
+\vspace{3pt}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Northeastern University, Boston}{Sep 2024 - May 2026}
+      {M.S. in Information Systems (CGPA: 3.85)}{}
+    \vspace{2pt}
+    \resumeSubheading
+      {B.M.S College of Engineering, Bangalore}{Aug 2019 - Jun 2023}
+      {B.E. in Information Science and Engineering (CGPA: 3.85)}{}
+  \resumeSubHeadingListEnd
+\vspace{-3pt}
+
+%-----------TECHNICAL SKILLS-----------
+\section{TECHNICAL SKILLS}
+\vspace{3pt}
+
+\begin{itemize}[leftmargin=0.16in, label={}, itemsep=1pt, parsep=0pt, topsep=0pt]
+    \item[] \textbf{Languages:} Python, Java, C++, Bash
+    \item[] \textbf{ML/Deep Learning:} TensorFlow, Keras, PyTorch, Scikit-learn, Statsmodels, NLTK
+    \item[] \textbf{Data Engineering:} Pandas, NumPy, PySpark, Apache Spark, Apache Hadoop
+    \item[] \textbf{Cloud \& DevOps:} AWS (EC2, S3, RDS, Lambda, SNS, CloudWatch, ALB, Auto Scaling, Secrets Manager, KMS), Terraform, Packer, Docker, GitHub Actions
+    \item[] \textbf{Web \& Databases:} Flask, REST APIs, MySQL, MongoDB, PostgreSQL
+    \item[] \textbf{Tools:} Git, Pytest, Tableau, Power BI
+\end{itemize}
+\vspace{-8pt}
+
+%-----------PROJECTS-----------
+\section{PROJECTS}
+\vspace{1pt}
+
+\begin{itemize}[leftmargin=0.16in, label={}]
+    \item
+    {\textbf{Cloud-Native Web Application with Serverless Email Service} | \textit{78 resources, zero-downtime CI/CD} \hfill \textbf{Aug 2025 - Nov 2025}\\}
+    \vspace{-3pt}
+    \begin{itemize}[leftmargin=0.10in, itemsep=2pt, label=$\bullet$]
+        \item \textbf{Deployed} \textbf{78 AWS resources} across \textbf{3 repositories} using Terraform IaC and Packer for immutable infrastructure, implementing \textbf{5 separate KMS encryption keys} for EC2, RDS, S3, Secrets Manager, and SNS with cross-account AMI sharing between dev and production environments.
+        \item \textbf{Built} zero-downtime CI/CD pipeline with GitHub Actions orchestrating automated Packer golden image builds, rolling instance refreshes maintaining \textbf{90\% healthy instances}, and achieving \textbf{10-minute end-to-end deployments} with zero configuration drift.
+        \item \textbf{Designed} event-driven serverless email verification using \textbf{SNS→Lambda→SendGrid} architecture with DynamoDB token management (TTL expiry + duplicate prevention), reducing verification latency by \textbf{85\%} through asynchronous processing.
+        \item \textbf{Achieved} \textbf{sub-100ms response times} under \textbf{5,000 concurrent requests} with auto-scaling Flask REST API, scaling \textbf{3→5 instances} via CloudWatch alarms, and maintaining \textbf{90\% test coverage} across all API endpoints with containerized integration tests.
+    \end{itemize}
+\end{itemize}
+\vspace{1pt}
+
+\begin{itemize}[leftmargin=0.16in, label={}]
+    \item
+    {\textbf{Comparative RNN Study: Shakespeare Text Generation} | \textit{72\% accuracy, 72\% perplexity drop} \hfill \textbf{Sep 2025 - Nov 2025}\\}
+    \vspace{-3pt}
+    \begin{itemize}[leftmargin=0.10in, itemsep=2pt, label=$\bullet$]
+        \item \textbf{Implemented} RNN from first principles with manual BPTT gradients (dLdU, dLdV, dLdW via chain rule), training \textbf{57K variable-length sequences} from custom N-gram pipeline (2→20-grams) with \textbf{40\% speedup} via NumPy-to-CUDA GPU optimization.
+        \item \textbf{Improved} accuracy from \textbf{65.77\% → 72.1\%} (+6.3\%) by adding auxiliary tasks (rhyme patterns, line boundaries) to Bidirectional LSTM, demonstrating multi-task learning's effectiveness for transfer learning in NLP.
+        \item \textbf{Reduced} perplexity by \textbf{72\%} (51.04 → 14.19) through systematic batch size optimization across \textbf{4 experiments} (64→10→5→2) and integrating GloVe embeddings (\textbf{400K vectors}, 93.5\% coverage).
+        \item \textbf{Analyzed} trade-offs between hand-coded and framework implementations, validating that manual BPTT gradients matched TensorFlow's automatic differentiation while enabling finer control over checkpoint recovery and variable-length sequence processing.
+    \end{itemize}
+\end{itemize}
+\vspace{1pt}
+
+\begin{itemize}[leftmargin=0.16in, label={}]
+    \item
+    {\textbf{TESLA Stock Analysis and Trading Bot} | \textit{91\% prediction accuracy, 2.17 Sharpe ratio} \hfill \textbf{Jan 2025 – Apr 2025}\\}
+    \vspace{-3pt}
+    \begin{itemize}[leftmargin=0.10in, itemsep=2pt, label=$\bullet$]
+        \item \textbf{Achieved} \textbf{91\% correlation} between predicted and actual returns using ensemble modeling (LASSO + HAC-corrected OLS), reducing \textbf{99 engineered features} to \textbf{28 significant predictors}.
+        \item \textbf{Engineered} multi-timeframe features integrating technical indicators and \textbf{22 competitor equity/ETF signals}, applying systematic lagged transformations to prevent data leakage and walk-forward validation to avoid overfitting.
+        \item \textbf{Built} adaptive position-sizing algorithm with dynamic stop-loss rules (15\% initial, 10\% trailing) based on prediction confidence, volatility, and VIX levels, reducing maximum drawdown by \textbf{62\%}.
+        \item \textbf{Outperformed} Warren Buffett's returns by \textbf{15\%} with \textbf{2.17 Sharpe ratio} and \textbf{52\% win rate} (p$<$0.01) across \textbf{1,187 trading days}, validated through time-series backtesting.
+    \end{itemize}
+\end{itemize}
+\vspace{1pt}
+
+\end{document}

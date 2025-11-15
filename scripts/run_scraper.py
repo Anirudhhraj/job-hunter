@@ -189,12 +189,25 @@ def main():
         try:
             max_age_hours = settings.MAX_JOB_AGE_MINUTES / 60
             new_jobs = get_new_jobs_since(db, hours=max_age_hours)
+
+            # NEW: Save job IDs to file for Workflow 2
+            job_ids = [job.id for job in new_jobs]
+            
+            with open('new_job_ids.txt', 'w') as f:
+                f.write(','.join(map(str, job_ids)))
+            
+            print(f"\nSaved {len(job_ids)} job IDs for tailoring")
             
             send_telegram_notification(new_jobs)
             show_new_jobs(hours=max_age_hours)
         finally:
             db.close()
-
+    else:
+        # NEW: Create empty file to signal no jobs
+        with open('new_job_ids.txt', 'w') as f:
+            f.write('')
+        
+        print("\nNo new jobs - skipping tailoring")
 
 if __name__ == "__main__":
     main()

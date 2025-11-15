@@ -1,0 +1,56 @@
+name: Tailor Resumes
+
+on:
+  workflow_run:
+    workflows: ["Job Scraper"]
+    types:
+      - completed
+
+jobs:
+  tailor:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Download job IDs from all scraper jobs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: new-job-ids-*
+          merge-multiple: true
+      
+      - name: Check if any new jobs exist
+        id: check_jobs
+        run: |
+          # Combine all job ID files
+          cat new-job-ids-* > all_job_ids.txt 2>/dev/null || echo "" > all_job_ids.txt
+          
+          # Check if file has content
+          if [ -s all_job_ids.txt ]; then
+            echo "has_jobs=true" >> $GITHUB_OUTPUT
+            echo "Found new jobs to tailor"
+          else
+            echo "has_jobs=false" >> $GITHUB_OUTPUT
+            echo "No new jobs - skipping tailoring"
+          fi
+      
+      - name: Set up Python
+        if: steps.check_jobs.outputs.has_jobs == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        if: steps.check_jobs.outputs.has_jobs == 'true'
+        run: pip install -r requirements.txt
+      
+      - name: Tailor resumes
+        if: steps.check_jobs.outputs.has_jobs == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/tailor_resumes.py all_job_ids.txt

@@ -2,14 +2,17 @@ name: Job Scraper
 
 on:
   schedule:
-    # Peak hours (9am-3pm EST) - every 5 minutes
-    - cron: '*/5 14-20 * * 1-5'
-    
-    # Morning (6am-9am EST) - every 15 minutes  
-    - cron: '*/15 11-13 * * 1-5'
-    
-    # Evening (3pm-6pm EST) - every 15 minutes
-    - cron: '*/15 20-23 * * 1-5'
+    # ULTRA PEAK: Every 2 min
+    - cron: '*/2 17-19 * * 1-5'  # 60 runs
+
+    # PRIME: Every 3 min  
+    - cron: '*/3 14-16 * * 1-5'  # 40 runs
+
+    # SECONDARY: Every 8 min
+    - cron: '*/8 19-22 * * 1-5'  # 23 runs
+
+    # LIGHT: Every 15 min
+    - cron: '*/15 22-24 * * 1-5'  # 8 runs
   
   workflow_dispatch:
 
@@ -45,6 +48,14 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: greenhouse
         run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-greenhouse
+          path: new_job_ids.txt
+          retention-days: 1
   
   # === JOB 2: Ashby (46 companies) ===
   scrape-ashby:
@@ -77,6 +88,14 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: ashby
         run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-ashby
+          path: new_job_ids.txt
+          retention-days: 1
   
   # === JOB 3: Lever (11 companies) ===
   scrape-lever:
@@ -109,6 +128,14 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: lever
         run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-lever
+          path: new_job_ids.txt
+          retention-days: 1
   
   # === JOB 4: SmartRecruiters + Recruitee (8 companies) ===
   scrape-others:
@@ -141,3 +168,11 @@ jobs:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: smartrecruiters,recruitee
         run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-others
+          path: new_job_ids.txt
+          retention-days: 1
