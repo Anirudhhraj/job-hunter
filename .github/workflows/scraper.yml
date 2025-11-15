@@ -1,20 +1,21 @@
-name: Job Scraper
+name: Job Scraper (Parallel by ATS)
 
 on:
   schedule:
-    # Mon-Fri PEAK (9am-3pm EST) - every 5 minutes
+    # Peak hours (9am-3pm EST) - every 5 minutes
     - cron: '*/5 14-20 * * 1-5'
     
-    # Mon-Fri MORNING (6am-9am EST) - every 15 minutes  
+    # Morning (6am-9am EST) - every 15 minutes  
     - cron: '*/15 11-13 * * 1-5'
     
-    # Mon-Fri EVENING (3pm-6pm EST) - every 15 minutes
+    # Evening (3pm-6pm EST) - every 15 minutes
     - cron: '*/15 20-23 * * 1-5'
   
   workflow_dispatch:
 
 jobs:
-  scrape:
+  # === JOB 1: Greenhouse (76 companies) ===
+  scrape-greenhouse:
     runs-on: ubuntu-latest
     
     steps:
@@ -35,11 +36,108 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       
-      - name: Run job scraper
+      - name: Run Greenhouse scraper
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: greenhouse
+        run: python scripts/run_scraper.py
+  
+  # === JOB 2: Ashby (46 companies) ===
+  scrape-ashby:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run Ashby scraper
+        env:
+          MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
+          LOG_LEVEL: INFO
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: ashby
+        run: python scripts/run_scraper.py
+  
+  # === JOB 3: Lever (11 companies) ===
+  scrape-lever:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run Lever scraper
+        env:
+          MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
+          LOG_LEVEL: INFO
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: lever
+        run: python scripts/run_scraper.py
+  
+  # === JOB 4: SmartRecruiters + Recruitee (8 companies) ===
+  scrape-others:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run other ATS scrapers
+        env:
+          MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
+          LOG_LEVEL: INFO
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: smartrecruiters,recruitee
         run: python scripts/run_scraper.py
