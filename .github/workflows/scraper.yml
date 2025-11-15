@@ -1,4 +1,4 @@
-name: Job Scraper (Parallel by ATS)
+name: Job Scraper
 
 on:
   schedule:
