@@ -12,7 +12,7 @@ on:
     - cron: '*/8 19-22 * * 1-5'  # 23 runs
 
     # LIGHT: Every 15 min
-    - cron: '*/15 22-24 * * 1-5'  # 8 runs
+    - cron: '*/15 22-23 * * 1-5'  # 8 runs
   
   workflow_dispatch:
 
