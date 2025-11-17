@@ -2,19 +2,23 @@ name: Job Scraper
 
 on:
   schedule:
-    # Mon-Fri PEAK (9am-3pm EST) - every 5 minutes
-    - cron: '*/5 14-20 * * 1-5'
-    
-    # Mon-Fri MORNING (6am-9am EST) - every 15 minutes  
-    - cron: '*/15 11-13 * * 1-5'
-    
-    # Mon-Fri EVENING (3pm-6pm EST) - every 15 minutes
-    - cron: '*/15 20-23 * * 1-5'
+    # ULTRA PEAK: Every 2 min
+    - cron: '*/2 17-19 * * 1-5'  # 60 runs
+
+    # PRIME: Every 3 min  
+    - cron: '*/3 14-16 * * 1-5'  # 40 runs
+
+    # SECONDARY: Every 8 min
+    - cron: '*/8 19-22 * * 1-5'  # 23 runs
+
+    # LIGHT: Every 15 min
+    - cron: '*/15 22-23 * * 1-5'  # 8 runs
   
   workflow_dispatch:
 
 jobs:
-  scrape:
+  # === JOB 1: Greenhouse (76 companies) ===
+  scrape-greenhouse:
     runs-on: ubuntu-latest
     
     steps:
@@ -35,11 +39,140 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
       
-      - name: Run job scraper
+      - name: Run Greenhouse scraper
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: greenhouse
         run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-greenhouse
+          path: new_job_ids.txt
+          retention-days: 1
+  
+  # === JOB 2: Ashby (46 companies) ===
+  scrape-ashby:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run Ashby scraper
+        env:
+          MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
+          LOG_LEVEL: INFO
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: ashby
+        run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-ashby
+          path: new_job_ids.txt
+          retention-days: 1
+  
+  # === JOB 3: Lever (11 companies) ===
+  scrape-lever:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run Lever scraper
+        env:
+          MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
+          LOG_LEVEL: INFO
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: lever
+        run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-lever
+          path: new_job_ids.txt
+          retention-days: 1
+  
+  # === JOB 4: SmartRecruiters + Recruitee (8 companies) ===
+  scrape-others:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ hashFiles('requirements.txt') }}
+      
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      
+      - name: Run other ATS scrapers
+        env:
+          MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
+          LOG_LEVEL: INFO
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          ATS_FILTER: smartrecruiters,recruitee
+        run: python scripts/run_scraper.py
+
+      - name: Upload new job IDs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: new-job-ids-others
+          path: new_job_ids.txt
+          retention-days: 1

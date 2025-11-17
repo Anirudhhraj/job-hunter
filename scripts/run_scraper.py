@@ -1,5 +1,6 @@
 """Main script to run the job scraper with parallel processing."""
 import sys
+import os
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
@@ -63,15 +64,26 @@ def scrape_all_companies():
     filtered_out_count = 0
     
     try:
-        # Get all companies
-        all_companies = (
-            get_companies_by_ats('greenhouse') + 
-            get_companies_by_ats('ashby') +
-            get_companies_by_ats('smartrecruiters') +
-            get_companies_by_ats('recruitee') +
-            get_companies_by_ats('lever')
-        )
-        logger.info(f"Found {len(all_companies)} companies to scrape")
+        # Check if ATS_FILTER is set (for parallel workflow mode)
+        ats_filter = os.getenv('ATS_FILTER')
+        
+        if ats_filter:
+            # Parallel workflow mode - only scrape specified ATS
+            ats_list = [ats.strip() for ats in ats_filter.split(',')]
+            all_companies = []
+            for ats in ats_list:
+                all_companies.extend(get_companies_by_ats(ats))
+            logger.info(f"ATS_FILTER={ats_filter}: Scraping {len(all_companies)} companies")
+        else:
+            # Original mode - scrape everything
+            all_companies = (
+                get_companies_by_ats('greenhouse') + 
+                get_companies_by_ats('ashby') +
+                get_companies_by_ats('smartrecruiters') +
+                get_companies_by_ats('recruitee') +
+                get_companies_by_ats('lever')
+            )
+            logger.info(f"Found {len(all_companies)} companies to scrape")
         
         # Scrape companies in parallel (20 workers - optimized for GitHub Actions 2-core runner)
         # I/O-bound tasks can handle 10x CPU cores safely
@@ -177,12 +189,25 @@ def main():
         try:
             max_age_hours = settings.MAX_JOB_AGE_MINUTES / 60
             new_jobs = get_new_jobs_since(db, hours=max_age_hours)
+
+            # NEW: Save job IDs to file for Workflow 2
+            job_ids = [job.id for job in new_jobs]
+            
+            with open('new_job_ids.txt', 'w') as f:
+                f.write(','.join(map(str, job_ids)))
+            
+            print(f"\nSaved {len(job_ids)} job IDs for tailoring")
             
             send_telegram_notification(new_jobs)
             show_new_jobs(hours=max_age_hours)
         finally:
             db.close()
-
+    else:
+        # NEW: Create empty file to signal no jobs
+        with open('new_job_ids.txt', 'w') as f:
+            f.write('')
+        
+        print("\nNo new jobs - skipping tailoring")
 
 if __name__ == "__main__":
     main()

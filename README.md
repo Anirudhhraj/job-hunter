@@ -1,6 +1,6 @@
 # Job Hunter
 
-Automated scraper for entry-level Data Analyst/Engineer jobs. Runs every 10-30 min, sends Telegram alerts.
+Automated job scraper targeting entry-level Data Analyst/Engineer roles. Monitors 148 companies across 5 ATS platforms. Runs every 5-15 minutes via GitHub Actions with Telegram notifications.
 
 ## Quick Start
 ```powershell
@@ -13,28 +13,32 @@ python scripts\setup_db.py
 python scripts\run_scraper.py
 ```
 
-## Required Secrets (GitHub Settings → Secrets)
+## GitHub Secrets Required
 
-- `DATABASE_URL` - PostgreSQL connection string
-- `TELEGRAM_BOT_TOKEN` - From BotFather
-- `TELEGRAM_CHAT_ID` - Your Telegram ID
+- `DATABASE_URL` - PostgreSQL (Supabase)
+- `TELEGRAM_BOT_TOKEN` - From @BotFather
+- `TELEGRAM_CHAT_ID` - Your chat ID
 - `MAX_JOB_AGE_MINUTES` - Default: 30
 
 ## Configuration
 
-Edit `src/config/companies.yaml` - add/remove companies
-Edit `src/config/filters.yaml` - modify job filters
+**Companies:** Edit `src/config/companies.yaml` (148 companies across Greenhouse, Ashby, Lever, SmartRecruiters, Recruitee)
 
-## Test Companies
+**Filters:** Edit `src/config/filters.yaml` (location, title, role filters)
+
+## Testing
 ```powershell
-python tests\test_companies.py
+python tests\test_companies.py  # Verify all 148 companies
 ```
 
-## Structure
+## Architecture
+```
+src/scrapers/        # 5 ATS scrapers (Greenhouse, Ashby, Lever, etc.)
+src/config/          # Company list + job filters
+src/database/        # PostgreSQL models + CRUD
+src/notifications/   # Telegram alerts
+scripts/             # setup_db.py, run_scraper.py
+.github/workflows/   # Parallel scraping (4 jobs, ~5 sec runtime)
+```
 
-- `src/scrapers/` - API scrapers
-- `src/config/` - Companies & filters
-- `scripts/` - Executable scripts
-- `.github/workflows/` - CI/CD automation
-
-Monitors 26 companies | Finds jobs within 10-30 min of posting | 99.7% filter rate
+**Stats:** 148 companies | 5 ATS platforms | ~8,000 jobs scraped | ~15-30 relevant matches daily | Detection speed: 5-15 min
