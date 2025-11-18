@@ -9,7 +9,10 @@ on:
 jobs:
   tailor:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: |
+      github.event.workflow_run.conclusion == 'success' &&
+      (needs.check-jobs.outputs.total_jobs != '0' || 
+       github.event_name == 'workflow_dispatch')
     
     steps:
       - name: Checkout code
@@ -20,6 +23,9 @@ jobs:
         with:
           pattern: new-job-ids-*
           merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+        continue-on-error: true
       
       - name: Check if any new jobs exist
         id: check_jobs
@@ -31,7 +37,8 @@ jobs:
             echo "Found new jobs to tailor"
           else
             echo "has_jobs=false" >> $GITHUB_OUTPUT
-            echo "No new jobs - skipping tailoring"
+            echo "No new jobs - exiting"
+            exit 0
           fi
       
       - name: Set up Python
