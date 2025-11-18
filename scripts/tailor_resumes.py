@@ -40,27 +40,57 @@ def tailor_latex_resume(job_title, company, description, latex_resume):
     genai.configure(api_key=api_key)
     model = genai.GenerativeModel('gemini-2.5-flash')
     
-    prompt = f"""Tailor this LaTeX resume for the job. Preserve ALL formatting commands.
+    prompt = f"""You are an ATS optimization expert. Tailor this LaTeX resume for maximum ATS score while preserving all formatting.
 
-CRITICAL RULES:
-1. Keep ALL \\commands, \\begin, \\end, structure EXACTLY as is
-2. ONLY modify text content inside sections
-3. NEVER fabricate skills or experience
-4. Use job description keywords naturally in existing bullet points
-5. Keep bullet points concise and impactful
-6. Return COMPLETE LaTeX code ready to compile
-7. Do NOT add any explanations or markdown - ONLY the LaTeX code
+JOB DETAILS:
+Title: {job_title}
+Company: {company}
 
-Job: {job_title} at {company}
-
-Job Description:
+JOB REQUIREMENTS (extract keywords from this):
 {description[:3000]}
 
-Current LaTeX Resume:
+ATS OPTIMIZATION RULES (CRITICAL):
+1. PRESERVE ALL NUMBERS - Never remove: percentages, metrics, counts, dollar amounts
+2. PRESERVE ALL TECHNICAL TERMS - Keep: tool names, frameworks, technologies, methodologies  
+3. PRESERVE LaTeX FORMATTING - Keep ALL \\commands, \\begin, \\end, structure exactly as is
+4. ADD KEYWORDS NATURALLY - Integrate job description keywords into existing bullet points without removing content
+5. EMPHASIZE RELEVANCE - Highlight skills/projects that match job requirements
+6. QUANTIFY EVERYTHING - Ensure every bullet has metrics (numbers, percentages, scale)
+7. ACTION VERBS - Keep strong verbs: Deployed, Built, Achieved, Designed, Engineered
+
+MODIFICATION STRATEGY:
+- If job requires "data pipelines" and resume has "automated reporting" → enhance to "automated data pipelines"
+- If job requires "Python" → ensure Python projects are emphasized with specific libraries
+- If job requires "scalability" → highlight scale metrics (requests/sec, data volume, user count)
+- NEVER remove existing numbers or technical details
+- NEVER make content more generic
+- NEVER fabricate experience
+
+EXAMPLES OF GOOD MODIFICATIONS:
+BEFORE: "Built API with Flask"
+AFTER: "Built scalable REST API with Flask processing 10K requests/day" (added scale, kept technical detail)
+
+BEFORE: "Analyzed customer data"  
+AFTER: "Analyzed 50K+ customer records to identify behavior patterns" (added scale and specificity)
+
+BAD MODIFICATIONS (DO NOT DO THIS):
+BEFORE: "Deployed 78 AWS resources"
+AFTER: "Deployed robust cloud infrastructure" (WRONG - removed quantifiable metric!)
+
+BEFORE: "Achieved 91% correlation"
+AFTER: "Achieved strong correlation" (WRONG - removed percentage!)
+
+CURRENT RESUME:
 {latex_resume}
 
-Return ONLY the modified LaTeX code with no preamble or explanation:"""
-    
+OUTPUT REQUIREMENTS:
+- Return ONLY the complete modified LaTeX code
+- No explanations, no markdown blocks, no commentary
+- Code must compile without errors
+- All \\ commands must remain valid
+- Start with \\documentclass, end with \\end{{document}}
+
+Generate the tailored resume now:"""
     try:
         response = model.generate_content(prompt)
         

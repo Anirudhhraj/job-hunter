@@ -2,24 +2,22 @@ name: Job Scraper
 
 on:
   schedule:
-    # ULTRA PEAK: Every 2 min
-    - cron: '*/2 17-19 * * 1-5'  # 60 runs
-
-    # PRIME: Every 3 min  
-    - cron: '*/3 14-16 * * 1-5'  # 40 runs
-
-    # SECONDARY: Every 8 min
-    - cron: '*/8 19-22 * * 1-5'  # 23 runs
-
-    # LIGHT: Every 15 min
-    - cron: '*/15 22-23 * * 1-5'  # 8 runs
+    # PEAK: Every 5 min (9am-2pm EST)
+    - cron: '*/5 14-19 * * 1-5'
+    
+    # MODERATE: Every 10 min (2pm-5pm EST)
+    - cron: '*/10 19-22 * * 1-5'
+    
+    # LIGHT: Every 20 min (5pm-7pm EST)
+    - cron: '*/20 22-24 * * 1-5'
   
   workflow_dispatch:
 
 jobs:
-  # === JOB 1: Greenhouse (76 companies) ===
   scrape-greenhouse:
     runs-on: ubuntu-latest
+    outputs:
+      new_jobs: ${{ steps.scrape.outputs.new_jobs }}
     
     steps:
       - name: Checkout code
@@ -40,6 +38,7 @@ jobs:
         run: pip install -r requirements.txt
       
       - name: Run Greenhouse scraper
+        id: scrape
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
@@ -47,19 +46,22 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: greenhouse
-        run: python scripts/run_scraper.py
-
+        run: |
+          python scripts/run_scraper.py
+          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+      
       - name: Upload new job IDs
-        if: always()
+        if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-greenhouse
           path: new_job_ids.txt
           retention-days: 1
   
-  # === JOB 2: Ashby (46 companies) ===
   scrape-ashby:
     runs-on: ubuntu-latest
+    outputs:
+      new_jobs: ${{ steps.scrape.outputs.new_jobs }}
     
     steps:
       - name: Checkout code
@@ -80,6 +82,7 @@ jobs:
         run: pip install -r requirements.txt
       
       - name: Run Ashby scraper
+        id: scrape
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
@@ -87,19 +90,22 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: ashby
-        run: python scripts/run_scraper.py
-
+        run: |
+          python scripts/run_scraper.py
+          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+      
       - name: Upload new job IDs
-        if: always()
+        if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-ashby
           path: new_job_ids.txt
           retention-days: 1
   
-  # === JOB 3: Lever (11 companies) ===
   scrape-lever:
     runs-on: ubuntu-latest
+    outputs:
+      new_jobs: ${{ steps.scrape.outputs.new_jobs }}
     
     steps:
       - name: Checkout code
@@ -120,6 +126,7 @@ jobs:
         run: pip install -r requirements.txt
       
       - name: Run Lever scraper
+        id: scrape
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
@@ -127,19 +134,22 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: lever
-        run: python scripts/run_scraper.py
-
+        run: |
+          python scripts/run_scraper.py
+          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+      
       - name: Upload new job IDs
-        if: always()
+        if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-lever
           path: new_job_ids.txt
           retention-days: 1
   
-  # === JOB 4: SmartRecruiters + Recruitee (8 companies) ===
   scrape-others:
     runs-on: ubuntu-latest
+    outputs:
+      new_jobs: ${{ steps.scrape.outputs.new_jobs }}
     
     steps:
       - name: Checkout code
@@ -160,6 +170,7 @@ jobs:
         run: pip install -r requirements.txt
       
       - name: Run other ATS scrapers
+        id: scrape
         env:
           MAX_JOB_AGE_MINUTES: ${{ secrets.MAX_JOB_AGE_MINUTES || '30' }}
           LOG_LEVEL: INFO
@@ -167,10 +178,12 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           ATS_FILTER: smartrecruiters,recruitee
-        run: python scripts/run_scraper.py
-
+        run: |
+          python scripts/run_scraper.py
+          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+      
       - name: Upload new job IDs
-        if: always()
+        if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-others
