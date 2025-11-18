@@ -1,6 +1,6 @@
 # Job Hunter
 
-Automated job scraper targeting entry-level Data Analyst/Engineer roles. Monitors 148 companies across 5 ATS platforms. Runs every 5-15 minutes via GitHub Actions with Telegram notifications.
+Automated scraper for entry-level Data Analyst/Engineer jobs. Monitors 213 companies across 5 ATS platforms with timezone-optimized scheduling and AI resume tailoring.
 
 ## Quick Start
 ```powershell
@@ -13,32 +13,31 @@ python scripts\setup_db.py
 python scripts\run_scraper.py
 ```
 
-## GitHub Secrets Required
+## GitHub Secrets
 
 - `DATABASE_URL` - PostgreSQL (Supabase)
-- `TELEGRAM_BOT_TOKEN` - From @BotFather
-- `TELEGRAM_CHAT_ID` - Your chat ID
+- `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` - From @BotFather
+- `GOOGLE_API_KEY` - Gemini API for resume tailoring
 - `MAX_JOB_AGE_MINUTES` - Default: 30
 
-## Configuration
+## Config
 
-**Companies:** Edit `src/config/companies.yaml` (148 companies across Greenhouse, Ashby, Lever, SmartRecruiters, Recruitee)
+`src/config/companies.yaml` - 213 companies (Greenhouse, Ashby, Lever, SmartRecruiters, Recruitee)  
+`src/config/filters.yaml` - US-only, entry-level filters  
+`data/resume.tex` - LaTeX resume for auto-tailoring
 
-**Filters:** Edit `src/config/filters.yaml` (location, title, role filters)
-
-## Testing
+## Test
 ```powershell
-python tests\test_companies.py  # Verify all 148 companies
+python tests\test_companies.py
 ```
 
-## Architecture
+## Structure
 ```
-src/scrapers/        # 5 ATS scrapers (Greenhouse, Ashby, Lever, etc.)
-src/config/          # Company list + job filters
-src/database/        # PostgreSQL models + CRUD
-src/notifications/   # Telegram alerts
-scripts/             # setup_db.py, run_scraper.py
-.github/workflows/   # Parallel scraping (4 jobs, ~5 sec runtime)
+src/scrapers/     # 5 ATS scrapers
+src/config/       # Companies + filters
+src/database/     # PostgreSQL storage
+scripts/          # Main runners
+.github/workflows # Dual workflow: scrape + tailor
 ```
 
-**Stats:** 148 companies | 5 ATS platforms | ~8,000 jobs scraped | ~15-30 relevant matches daily | Detection speed: 5-15 min
+**Performance:** 213 companies | ~13K jobs scraped | 5-15 min detection | Auto-tailored resumes via Gemini

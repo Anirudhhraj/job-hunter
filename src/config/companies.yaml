@@ -678,3 +678,281 @@ companies:
   nimble:
     ats: recruitee
     identifier: nimble
+
+
+# === NEW DISCOVERIES - HIGH VOLUME ===
+  
+  # Aerospace (1261 jobs)
+  spacex:
+    ats: greenhouse
+    identifier: spacex
+  
+  # Data Warehouse (348 jobs)
+  snowflake:
+    ats: ashby
+    identifier: snowflake
+  
+  # Identity/Security (330 jobs)
+  okta:
+    ats: greenhouse
+    identifier: okta
+  
+  # Gaming (157 jobs)
+  scopely:
+    ats: greenhouse
+    identifier: scopely
+  
+  # Data Streaming (108 jobs)
+  confluent:
+    ats: ashby
+    identifier: confluent
+  
+  # Design Platform (100 jobs)
+  canva:
+    ats: smartrecruiters
+    identifier: canva
+  
+  # Live Shopping (87 jobs)
+  whatnot:
+    ats: ashby
+    identifier: whatnot
+  
+  # Autonomous Drones (85 jobs)
+  skydio:
+    ats: greenhouse
+    identifier: skydio
+  
+  # Fintech Brazil (84 jobs)
+  nubank:
+    ats: greenhouse
+    identifier: nubank
+  
+  # Observability (77 jobs)
+  newrelic:
+    ats: greenhouse
+    identifier: newrelic
+  
+  # Web Design (75 jobs)
+  webflow:
+    ats: greenhouse
+    identifier: webflow
+  
+  # Crypto Custody (69 jobs)
+  fireblocks:
+    ats: greenhouse
+    identifier: fireblocks
+  
+  # Mental Health (73 jobs)
+  headway:
+    ats: greenhouse
+    identifier: headway
+  
+  # Reverse ETL (45 jobs)
+  hightouch:
+    ats: greenhouse
+    identifier: hightouch
+  
+  # Container Security (45 jobs)
+  chainguard:
+    ats: greenhouse
+    identifier: chainguard
+  
+  # Internal Tools (42 jobs)
+  retool:
+    ats: greenhouse
+    identifier: retool
+  
+  # Backend Database (36 jobs)
+  supabase:
+    ats: ashby
+    identifier: supabase
+  
+  # Healthcare (32 jobs)
+  ro:
+    ats: lever
+    identifier: ro
+  
+  # AI Video (23 jobs)
+  runwayml:
+    ats: greenhouse
+    identifier: runwayml
+  
+  # Blockchain Infra (22 jobs)
+  alchemy:
+    ats: greenhouse
+    identifier: alchemy
+  
+  # Real Estate (22 jobs)
+  opendoor:
+    ats: greenhouse
+    identifier: opendoor
+  
+  # Security (21 jobs)
+  drata:
+    ats: ashby
+    identifier: drata
+  
+  # Internal Tools (18 jobs)
+  superblocks:
+    ats: greenhouse
+    identifier: superblocks
+  
+  # Auth Platform (16 jobs)
+  workos:
+    ats: lever
+    identifier: workos
+  
+  # Marketplace (13 jobs)
+  ankorstore:
+    ats: ashby
+    identifier: ankorstore
+  
+  # DeFi (13 jobs)
+  uniswap:
+    ats: ashby
+    identifier: uniswap
+  
+  # No-code (13 jobs)
+  bubble:
+    ats: ashby
+    identifier: bubble
+  
+  # Sneaker Marketplace (15 jobs)
+  stockx:
+    ats: greenhouse
+    identifier: stockx
+  
+  # Micromobility (12 jobs)
+  bird:
+    ats: greenhouse
+    identifier: bird
+  
+  # Security (11 jobs)
+  secureframe:
+    ats: lever
+    identifier: secureframe
+  
+  # Mental Health (8 jobs)
+  calm:
+    ats: greenhouse
+    identifier: calm
+  
+  # Climate Tech (8 jobs)
+  watershed:
+    ats: greenhouse
+    identifier: watershed
+  
+  # Climate Tech (7 jobs)
+  patch:
+    ats: greenhouse
+    identifier: patch
+  
+  # Auth (5 jobs)
+  stytch:
+    ats: ashby
+    identifier: stytch
+  
+  # AI Writing (5 jobs)
+  jasper:
+    ats: greenhouse
+    identifier: jasper
+  
+  # ML Ops (5 jobs)
+  comet:
+    ats: greenhouse
+    identifier: comet
+  
+  # Education (5 jobs)
+  masterclass:
+    ats: greenhouse
+    identifier: masterclass
+  
+  # Database (4 jobs)
+  planetscale:
+    ats: greenhouse
+    identifier: planetscale
+  
+  # AI Inference (4 jobs)
+  replicate:
+    ats: ashby
+    identifier: replicate
+  
+  # Note-taking (4 jobs)
+  roam:
+    ats: ashby
+    identifier: roam
+  
+  # Delivery (4 jobs)
+  flink:
+    ats: ashby
+    identifier: flink
+  
+  # Mental Health (4 jobs)
+  cerebral:
+    ats: greenhouse
+    identifier: cerebral
+  
+  # Accounting (3 jobs)
+  pilot:
+    ats: greenhouse
+    identifier: pilot
+  
+  # Security (3 jobs)
+  socket:
+    ats: greenhouse
+    identifier: socket
+  
+  # Gaming (3 jobs)
+  niantic:
+    ats: greenhouse
+    identifier: niantic
+  
+  # Mental Health (3 jobs)
+  talkspace:
+    ats: greenhouse
+    identifier: talkspace
+  
+  # Data Integration (3 jobs)
+  oneschema:
+    ats: ashby
+    identifier: oneschema
+  
+  # HR Platform (2 jobs)
+  remote:
+    ats: greenhouse
+    identifier: remote
+  
+  # Hosting (2 jobs)
+  netlify:
+    ats: greenhouse
+    identifier: netlify
+  
+  # Social/ByteDance (2 jobs)
+  bytedance:
+    ats: smartrecruiters
+    identifier: bytedance
+  
+  # Ride-sharing (1 jobs)
+  uber:
+    ats: smartrecruiters
+    identifier: uber
+  
+  # Climate (1 jobs)
+  wren:
+    ats: smartrecruiters
+    identifier: wren
+  
+  # Notes (1 jobs)
+  mem:
+    ats: ashby
+    identifier: mem
+  
+  # Gaming (1 jobs)
+  supercell:
+    ats: ashby
+    identifier: supercell
+  
+  # Mental Health (1 jobs)
+  lyra:
+    ats: ashby
+    identifier: lyra

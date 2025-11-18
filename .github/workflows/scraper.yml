@@ -9,7 +9,7 @@ on:
     - cron: '*/10 19-22 * * 1-5'
     
     # LIGHT: Every 20 min (5pm-7pm EST)
-    - cron: '*/20 22-24 * * 1-5'
+    - cron: '*/20 22-23 * * 1-5'
   
   workflow_dispatch:
 
