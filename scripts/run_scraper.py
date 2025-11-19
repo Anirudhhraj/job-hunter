@@ -183,7 +183,8 @@ def main():
     print(f"Updated jobs: {updated_count}")
     print(f"Filtered out (old or irrelevant): {filtered_count}")
     print("="*60)
-    
+    ats_filter = os.getenv('ATS_FILTER', 'all')
+
     if new_count > 0:
         db = SessionLocal()
         try:
@@ -193,7 +194,6 @@ def main():
             # NEW: Save job IDs to file for Workflow 2
             job_ids = [job.id for job in new_jobs]
 
-            ats_filter = os.getenv('ATS_FILTER', 'all')
             
             with open(f'new_job_ids_{ats_filter}.txt', 'w') as f:
                 f.write(','.join(map(str, job_ids)))
