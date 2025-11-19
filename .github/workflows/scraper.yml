@@ -48,14 +48,14 @@ jobs:
           ATS_FILTER: greenhouse
         run: |
           python scripts/run_scraper.py
-          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+          echo "new_jobs=$(cat new_job_count_greenhouse.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
       
       - name: Upload new job IDs
         if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-greenhouse
-          path: new_job_ids.txt
+          path: new_job_ids_greenhouse.txt
           retention-days: 1
   
   scrape-ashby:
@@ -92,14 +92,14 @@ jobs:
           ATS_FILTER: ashby
         run: |
           python scripts/run_scraper.py
-          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+          echo "new_jobs=$(cat new_job_count_ashby.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
       
       - name: Upload new job IDs
         if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-ashby
-          path: new_job_ids.txt
+          path: new_job_ids_ashby.txt
           retention-days: 1
   
   scrape-lever:
@@ -136,14 +136,14 @@ jobs:
           ATS_FILTER: lever
         run: |
           python scripts/run_scraper.py
-          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+          echo "new_jobs=$(cat new_job_count_lever.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
       
       - name: Upload new job IDs
         if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-lever
-          path: new_job_ids.txt
+          path: new_job_ids_lever.txt
           retention-days: 1
   
   scrape-others:
@@ -180,12 +180,12 @@ jobs:
           ATS_FILTER: smartrecruiters,recruitee
         run: |
           python scripts/run_scraper.py
-          echo "new_jobs=$(cat new_job_count.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
+          echo "new_jobs=$(cat new_job_count_smartrecruiters,recruitee.txt 2>/dev/null || echo 0)" >> $GITHUB_OUTPUT
       
       - name: Upload new job IDs
         if: steps.scrape.outputs.new_jobs != '0'
         uses: actions/upload-artifact@v4
         with:
           name: new-job-ids-others
-          path: new_job_ids.txt
+          path: new_job_ids_smartrecruiters,recruitee.txt
           retention-days: 1
