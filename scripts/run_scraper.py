@@ -192,9 +192,14 @@ def main():
 
             # NEW: Save job IDs to file for Workflow 2
             job_ids = [job.id for job in new_jobs]
+
+            ats_filter = os.getenv('ATS_FILTER', 'all')
             
-            with open('new_job_ids.txt', 'w') as f:
+            with open(f'new_job_ids_{ats_filter}.txt', 'w') as f:
                 f.write(','.join(map(str, job_ids)))
+
+            with open(f'new_job_count_{ats_filter}.txt', 'w') as f:
+                f.write(str(new_count))
             
             print(f"\nSaved {len(job_ids)} job IDs for tailoring")
             
@@ -204,9 +209,12 @@ def main():
             db.close()
     else:
         # NEW: Create empty file to signal no jobs
-        with open('new_job_ids.txt', 'w') as f:
+        with open(f'new_job_ids_{ats_filter}.txt', 'w') as f:
             f.write('')
         
+        with open(f'new_job_count_{ats_filter}.txt', 'w') as f:
+            f.write('0')
+
         print("\nNo new jobs - skipping tailoring")
 
 if __name__ == "__main__":
