@@ -87,7 +87,7 @@ def scrape_all_companies():
         
         # Scrape companies in parallel (20 workers - optimized for GitHub Actions 2-core runner)
         # I/O-bound tasks can handle 10x CPU cores safely
-        with ThreadPoolExecutor(max_workers=20) as executor:
+        with ThreadPoolExecutor(max_workers=10) as executor:
             # Submit all scraping tasks
             future_to_company = {
                 executor.submit(scrape_single_company, company): company 
