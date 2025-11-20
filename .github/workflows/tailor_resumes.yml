@@ -6,13 +6,20 @@ on:
     types:
       - completed
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   tailor:
     runs-on: ubuntu-latest
     if: github.event.workflow_run.conclusion == 'success'
     
     steps:
-      - name: Download artifacts from scraper
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Download artifacts from scraper workflow
         uses: dawidd6/action-download-artifact@v6
         with:
           workflow: scraper.yml
@@ -20,18 +27,20 @@ jobs:
           name_is_regexp: true
           name: new-job-ids-.*
           path: ./artifacts/
-          if_no_artifact_found: ignore
         continue-on-error: true
       
       - name: Check if jobs exist and exit early if not
         id: check
         run: |
-          if [ -d "./artifacts" ] && [ "$(find ./artifacts -name '*.txt' -type f 2>/dev/null | wc -l)" -gt 0 ]; then
-            find ./artifacts -name 'new_job_ids_*.txt' -exec cat {} \; > all_job_ids.txt
-            if [ -s all_job_ids.txt ]; then
-              echo "has_jobs=true" >> $GITHUB_OUTPUT
-              exit 0
-            fi
+          find ./artifacts -name 'new_job_ids_*.txt' -exec cat {} \; > all_job_ids.txt 2>/dev/null || echo "" > all_job_ids.txt
+          
+          if [ -s all_job_ids.txt ]; then
+            echo "has_jobs=true" >> $GITHUB_OUTPUT
+            echo "Found new jobs to tailor"
+            cat all_job_ids.txt
+          else
+            echo "has_jobs=false" >> $GITHUB_OUTPUT
+            echo "No new jobs - exiting"
           fi
           echo "has_jobs=false" >> $GITHUB_OUTPUT
           echo "No new jobs found - exiting workflow"
