@@ -1,7 +1,5 @@
-# Job filtering criteria - only jobs matching these will be saved
+# Job filtering criteria - optimized for MS Information Systems new grad
 
-# Location filters (case-insensitive, partial match)
-# Location filters (case-insensitive, partial match)
 locations:
   include:
     - "United States"
@@ -9,15 +7,18 @@ locations:
     - "USA"
     - "Remote"
     - "Nationwide"
-    # Specific US locations
     - "California"
     - "New York"
     - "San Francisco"
     - "Seattle"
     - "Mountain View"
     - "NYC"
+    - "Boston"
+    - "Austin"
+    - "Denver"
+    - "Chicago"
+    - "Portland"
   exclude:
-    # Non-US countries/regions
     - "UK"
     - "United Kingdom"
     - "London"
@@ -32,39 +33,49 @@ locations:
     - "Berlin"
     - "Paris"
     - "Tokyo"
+    - "India"
+    - "Bangalore"
+    - "Mumbai"
 
-# Title keywords (case-insensitive, partial match)
 title_keywords:
   include:
-    # PRIORITY 1: Full-time entry level (check these FIRST)
+    # Entry-level indicators (highest priority)
     - "New Grad"
     - "Graduate"
     - "Entry Level"
     - "Junior"
     - "Associate"
-    
-    # PRIORITY 2: Internships/Co-ops (lower priority)
     - "Intern"
     - "Internship"
     - "Co-op"
-    - "Coop"
-    - "Spring 2026"
-    - "Summer 2026"
-    - "2026 Start"
+    - "2025"
+    - "2026"
+    - "Early Career"
     
-    # Relevant roles - keep broad since you have MS in Info Systems
-    - "Software Engineer"
-    - "Data"
+    # Core data/IS roles
+    - "Data Analyst"
+    - "Data Engineer"
     - "Analytics"
-    - "Analyst"
-    - "Developer"
-    - "Engineer"
+    - "Business Analyst"
+    - "Business Intelligence"
     - "Information Systems"
-    - "Business Technology"
-    - "Technical"
+    - "Systems Analyst"
+    - "Technical Analyst"
+    - "BI Analyst"
+    
+    # Engineering roles (your strength)
+    - "Software Engineer"
+    - "Backend Engineer"
+    - "Cloud Engineer"
+    - "Platform Engineer"
+    - "Infrastructure Engineer"
+    - "DevOps"
+    - "MLOps"
+    - "Site Reliability"
+    - "API Engineer"
     
   exclude:
-    # Senior positions
+    # Seniority levels
     - "Senior"
     - "Sr."
     - "Staff"
@@ -76,17 +87,57 @@ title_keywords:
     - "Head of"
     - "Manager"
     - "Architect"
+    - "Expert"
     
-    # Unrelated roles
+    # Experience in title
+    - "2+ years"
+    - "3+ years"
+    - "5+ years"
+    - "7+ years"
+    - "10+ years"
+    - "II" # Software Engineer II often means 2-5 years
+    - "III"
+    - "experienced"
+    
+    # Niche hardware/specialized
+    - "Robotics"
+    - "Autonomous"
+    - "Self-Driving"
+    - "Hardware"
+    - "Embedded"
+    - "Firmware"
+    - "FPGA"
+    - "ASIC"
+    - "Chip Design"
+    - "Silicon"
+    - "RF Engineer"
+    - "Mechanical"
+    - "Electrical"
+    
+    # Business/non-technical
     - "Sales"
     - "Marketing"
+    - "Advertising"
+    - "Communications"
+    - "Policy"
+    - "Strategy"
+    - "Consulting"
+    - "Account"
+    - "Customer Success"
+    - "Support"
+    - "Operations"
+    - "Logistics"
+    - "Supply Chain"
+    
+    # Other
     - "Recruiter"
     - "HR"
     - "Legal"
     - "Finance"
     - "Accounting"
+    - "Administrative"
+    - "Coordinator"
 
-# Job type/commitment (only full-time or internships)
 commitment_keywords:
   include:
     - "Full-time"
@@ -94,7 +145,6 @@ commitment_keywords:
     - "Permanent"
     - "Internship"
     - "Co-op"
-    - "Coop"
   exclude:
     - "Part-time"
     - "Part Time"
@@ -102,14 +152,147 @@ commitment_keywords:
     - "Contractor"
     - "Freelance"
     - "Consultant"
+    - "Temporary"
+    - "Seasonal"
 
-# Specific role types you want (optional - more precise filtering)
+# Description-based filters (check job description content)
+description_filters:
+  # Automatic rejection if these appear
+  hard_excludes:
+    - "5+ years"
+    - "5 or more years"
+    - "7+ years"
+    - "10+ years"
+    - "minimum 5 years"
+    - "minimum 7 years"
+    - "at least 5 years"
+    - "must have 5 years"
+    - "require 5 years"
+    - "extensive experience required"
+    - "proven track record of 5"
+    - "proven track record of 7"
+    
+  # Apply even if "2 years" if these appear
+  override_keywords:
+    - "or advanced degree"
+    - "or equivalent experience"
+    - "or master's degree"
+    - "or ms degree"
+    - "recent graduate welcome"
+    - "new graduates encouraged"
+    - "advanced degree in lieu"
+
+# Expanded target roles for IS graduate
+# Expanded target roles for IS graduate (exhaustive)
 target_roles:
+  # ===== DATA & ANALYTICS =====
   - "Data Analyst"
+  - "Junior Data Analyst"
+  - "Associate Data Analyst"
   - "Business Analyst"
-  - "Systems Analyst"
   - "Business Intelligence Analyst"
+  - "Analytics Analyst"
   - "Data Engineer"
   - "Analytics Engineer"
+  - "BI Developer"
+  - "BI Engineer"
+  - "Data Specialist"
+  - "Insights Analyst"
+  - "Reporting Analyst"
+  - "Metrics Analyst"
+  - "Product Analyst"
+  - "Growth Analyst"
+  - "Operations Analyst"
+  - "Financial Analyst" # Quantitative focus
+  - "Quantitative Analyst"
+  - "Research Analyst"
+  
+  # ===== DATA SCIENCE & ML =====
+  - "Data Scientist"
+  - "Junior Data Scientist"
+  - "Associate Data Scientist"
+  - "ML Engineer"
+  - "Machine Learning Engineer"
+  - "Applied Scientist"
+  - "Research Engineer"
+  - "AI Engineer"
+  - "NLP Engineer"
+  - "Computer Vision Engineer"
+  - "Deep Learning Engineer"
+  - "MLOps Engineer"
+  - "ML Infrastructure Engineer"
+  - "AI Research Engineer"
+  - "Applied ML Engineer"
+  
+  # ===== SYSTEMS & IT =====
+  - "Systems Analyst"
   - "IT Analyst"
   - "Technical Analyst"
+  - "Information Systems Analyst"
+  - "Business Systems Analyst"
+  - "Enterprise Systems Analyst"
+  - "IT Engineer"
+  - "Systems Engineer"
+  - "Technology Analyst"
+  
+  # ===== SOFTWARE ENGINEERING =====
+  - "Software Engineer"
+  - "Software Developer"
+  - "Backend Engineer"
+  - "Backend Developer"
+  - "Full Stack Engineer"
+  - "Full Stack Developer"
+  - "Application Engineer"
+  - "API Engineer"
+  - "Microservices Engineer"
+  - "Distributed Systems Engineer"
+  - "Systems Software Engineer"
+  
+  # ===== CLOUD & INFRASTRUCTURE =====
+  - "Cloud Engineer"
+  - "Cloud Developer"
+  - "Platform Engineer"
+  - "Infrastructure Engineer"
+  - "DevOps Engineer"
+  - "Site Reliability Engineer"
+  - "SRE"
+  - "Release Engineer"
+  - "Build Engineer"
+  - "Automation Engineer"
+  - "Infrastructure Developer"
+  - "Cloud Solutions Engineer"
+  - "Cloud Infrastructure Engineer"
+  
+  # ===== DATA PLATFORM & ENGINEERING =====
+  - "Data Platform Engineer"
+  - "Analytics Platform Engineer"
+  - "Data Infrastructure Engineer"
+  - "ETL Engineer"
+  - "ETL Developer"
+  - "Pipeline Engineer"
+  - "Data Warehousing Engineer"
+  - "Big Data Engineer"
+  - "Streaming Data Engineer"
+  - "Real-time Data Engineer"
+  
+  # ===== SPECIALIZED TECHNICAL =====
+  - "Solutions Engineer"
+  - "Implementation Engineer"
+  - "Integration Engineer"
+  - "Technical Solutions Engineer"
+  - "Customer Engineer" # Google's technical role
+  - "Developer Advocate"
+  - "Technical Support Engineer"
+  - "Application Support Engineer"
+  
+  # ===== EMERGING/HYBRID =====
+  - "AI Product Engineer"
+  - "ML Product Engineer"
+  - "Data Product Manager" # Sometimes technical
+  - "Technical Program Manager" # APM programs
+  - "Engineering Program Manager"
+  - "Analytics Product Manager"
+  - "Quantitative Developer"
+  - "Quantitative Engineer"
+  - "Computational Engineer"
+  - "Scientific Software Engineer"
