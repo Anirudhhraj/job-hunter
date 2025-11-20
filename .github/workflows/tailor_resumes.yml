@@ -29,8 +29,8 @@ jobs:
           path: ./artifacts/
         continue-on-error: true
       
-      - name: Check if any new jobs exist
-        id: check_jobs
+      - name: Check if jobs exist and exit early if not
+        id: check
         run: |
           find ./artifacts -name 'new_job_ids_*.txt' -exec cat {} \; > all_job_ids.txt 2>/dev/null || echo "" > all_job_ids.txt
           
@@ -42,21 +42,28 @@ jobs:
             echo "has_jobs=false" >> $GITHUB_OUTPUT
             echo "No new jobs - exiting"
           fi
+          echo "has_jobs=false" >> $GITHUB_OUTPUT
+          echo "No new jobs found - exiting workflow"
+          exit 0
+      
+      - name: Checkout code
+        if: steps.check.outputs.has_jobs == 'true'
+        uses: actions/checkout@v4
       
       - name: Set up Python
-        if: steps.check_jobs.outputs.has_jobs == 'true'
+        if: steps.check.outputs.has_jobs == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       
       - name: Install dependencies
-        if: steps.check_jobs.outputs.has_jobs == 'true'
+        if: steps.check.outputs.has_jobs == 'true'
         run: |
           pip install -r requirements.txt
           pip install -r requirements-tailor.txt
       
       - name: Tailor resumes
-        if: steps.check_jobs.outputs.has_jobs == 'true'
+        if: steps.check.outputs.has_jobs == 'true'
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
