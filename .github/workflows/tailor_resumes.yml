@@ -5,14 +5,31 @@ on:
     workflows: ["Job Scraper"]
     types:
       - completed
-
 jobs:
+  check-artifacts:
+    runs-on: ubuntu-latest
+    outputs:
+      has_artifacts: ${{ steps.check.outputs.has_artifacts }}
+    steps:
+      - name: Check if artifacts exist
+        id: check
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.payload.workflow_run.id
+            });
+            
+            const hasArtifacts = artifacts.data.artifacts.length > 0;
+            core.setOutput('has_artifacts', hasArtifacts);
+            return hasArtifacts;
+
   tailor:
     runs-on: ubuntu-latest
-    if: |
-      github.event.workflow_run.conclusion == 'success' &&
-      (needs.check-jobs.outputs.total_jobs != '0' || 
-       github.event_name == 'workflow_dispatch')
+    needs: check-artifacts
+    if: needs.check-artifacts.outputs.has_artifacts == 'true'
     
     steps:
       - name: Checkout code
@@ -38,7 +55,6 @@ jobs:
           else
             echo "has_jobs=false" >> $GITHUB_OUTPUT
             echo "No new jobs - exiting"
-            exit 0
           fi
       
       - name: Set up Python
@@ -49,7 +65,9 @@ jobs:
       
       - name: Install dependencies
         if: steps.check_jobs.outputs.has_jobs == 'true'
-        run: pip install -r requirements.txt -r requirements-tailor.txt
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-tailor.txt
       
       - name: Tailor resumes
         if: steps.check_jobs.outputs.has_jobs == 'true'
