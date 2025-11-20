@@ -1,238 +1,307 @@
-"""Exhaustive search for tech companies on existing ATS platforms."""
+"""Diagnose what data our APIs actually return vs what we need."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-import requests
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from src.database.models import SessionLocal, Job
+from src.utils.description_fetcher import fetch_job_description
+import re
+from collections import Counter
 
-# Comprehensive tech company list to test
-TECH_COMPANIES = [
-    # FAANG + Big Tech
-    'google', 'meta', 'facebook', 'amazon', 'microsoft', 'apple', 'netflix', 'tesla',
+def analyze_single_job(job):
+    """Deep analysis of one job's available data."""
     
-    # Top Unicorns
-    'bytedance', 'spacex', 'shein', 'canva', 'checkout', 'databricks', 'revolut',
-    'klarna', 'nubank', 'fanatics', 'discord', 'chime', 'miro', 'notion',
+    print("\n" + "=" * 70)
+    print(f"JOB ANALYSIS: {job.title} @ {job.company}")
+    print("=" * 70)
     
-    # AI/ML Leaders
-    'openai', 'anthropic', 'deepmind', 'cohere', 'huggingface', 'stability', 'adept',
-    'character', 'midjourney', 'runwayml', 'jasper', 'copy', 'writesonic',
+    # What we have in database
+    print("\n1. DATABASE FIELDS:")
+    print(f"   Job ID: {job.job_id}")
+    print(f"   Title: {job.title}")
+    print(f"   Company: {job.company}")
+    print(f"   Location: {job.location}")
+    print(f"   ATS: {job.ats}")
+    print(f"   URL: {job.url}")
+    print(f"   Posted: {job.posted_at}")
+    print(f"   Departments: {job.departments}")
     
-    # Fintech
-    'stripe', 'plaid', 'brex', 'ramp', 'mercury', 'rippling', 'gusto', 'deel',
-    'remote', 'pilot', 'vanta', 'drata', 'secureframe', 'oneschema',
+    # Fetch full description
+    print("\n2. FETCHING FULL DESCRIPTION:")
+    description = fetch_job_description(job)
     
-    # Data/Infrastructure
-    'snowflake', 'confluent', 'fivetran', 'airbyte', 'dbt', 'census', 'hightouch',
-    'rudderstack', 'segment', 'mparticle', 'amplitude', 'mixpanel', 'heap',
+    if not description:
+        print("   ✗ NO DESCRIPTION AVAILABLE")
+        return None
     
-    # Developer Tools
-    'github', 'gitlab', 'vercel', 'netlify', 'render', 'railway', 'fly', 'modal',
-    'replicate', 'huggingface', 'weights-biases', 'comet', 'neptune',
+    print(f"   ✓ Description fetched: {len(description)} chars")
     
-    # Cloud/DevOps
-    'cloudflare', 'datadog', 'newrelic', 'splunk', 'elastic', 'mongodb', 'redis',
-    'cockroachdb', 'planetscale', 'neon', 'supabase', 'convex', 'edgedb',
+    # Analyze description content
+    print("\n3. DESCRIPTION CONTENT ANALYSIS:")
     
-    # Security/Privacy
-    'crowdstrike', 'okta', 'auth0', 'clerk', 'descope', 'stytch', 'workos',
-    'snyk', 'semgrep', 'socket', 'chainguard', 'wiz', 'orca', 'lacework',
+    # Check if HTML or plain text
+    if '<' in description and '>' in description:
+        print("   Format: HTML")
+        
+        # Count HTML tags
+        tags = re.findall(r'<(\w+)', description)
+        tag_counts = Counter(tags)
+        print(f"   HTML tags found: {dict(tag_counts.most_common(5))}")
+        
+        # Extract text from HTML
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(description, 'html.parser')
+        plain_text = soup.get_text(separator=' ', strip=True)
+        
+        print(f"   Plain text after HTML removal: {len(plain_text)} chars")
+    else:
+        print("   Format: Plain text")
+        plain_text = description
     
-    # Productivity/Collaboration
-    'slack', 'zoom', 'airtable', 'coda', 'asana', 'linear', 'height', 'clickup',
-    'notion', 'roam', 'obsidian', 'craft', 'reflect', 'mem',
+    # Analyze structure
+    print("\n4. DESCRIPTION STRUCTURE:")
     
-    # Design/Creative
-    'figma', 'canva', 'miro', 'invision', 'framer', 'webflow', 'bubble', 'retool',
-    'internal', 'airplane', 'superblocks', 'tooljet',
+    # Look for common sections
+    sections_found = {}
     
-    # E-commerce/Marketplaces
-    'shopify', 'faire', 'ankorstore', 'mercari', 'poshmark', 'depop', 'grailed',
-    'stockx', 'goat', 'whatnot', 'tiktokshop',
+    section_patterns = {
+        'Requirements': r'(?:REQUIREMENTS?|QUALIFICATIONS?|WHAT WE.RE LOOKING FOR|YOU HAVE)',
+        'Responsibilities': r'(?:RESPONSIBILITIES|WHAT YOU.LL DO|THE ROLE|YOUR IMPACT)',
+        'About': r'(?:ABOUT US|ABOUT THE COMPANY|WHO WE ARE)',
+        'Benefits': r'(?:BENEFITS|WHAT WE OFFER|PERKS)',
+        'Experience': r'(?:EXPERIENCE|YEARS OF EXPERIENCE)',
+        'Skills': r'(?:SKILLS|TECHNICAL REQUIREMENTS|TOOLS)',
+    }
     
-    # Crypto/Web3
-    'coinbase', 'binance', 'kraken', 'gemini', 'ftx', 'bitgo', 'fireblocks',
-    'alchemy', 'quicknode', 'infura', 'chainlink', 'uniswap', 'aave', 'compound',
+    for section_name, pattern in section_patterns.items():
+        if re.search(pattern, plain_text, re.IGNORECASE):
+            sections_found[section_name] = True
+            print(f"   ✓ Has {section_name} section")
     
-    # Gaming
-    'roblox', 'epic', 'unity', 'playfab', 'gearbox', 'riot', 'blizzard',
-    'supercell', 'niantic', 'scopely', 'zynga', 'playtika',
+    if not sections_found:
+        print("   ⚠ No clear sections detected")
     
-    # Social/Consumer
-    'reddit', 'pinterest', 'snap', 'bumble', 'hinge', 'calm', 'headspace',
-    'duolingo', 'babbel', 'coursera', 'udemy', 'masterclass',
+    # Extract requirements section
+    print("\n5. REQUIREMENTS EXTRACTION:")
     
-    # Delivery/Transportation
-    'doordash', 'ubereats', 'instacart', 'gopuff', 'getir', 'gorillas', 'flink',
-    'lyft', 'uber', 'bird', 'lime', 'spin', 'voi',
+    req_match = re.search(
+        r'(?:REQUIREMENTS?|QUALIFICATIONS?|WHAT WE.RE LOOKING FOR)(.*?)(?:RESPONSIBILITIES|BENEFITS|ABOUT|$)',
+        plain_text,
+        re.DOTALL | re.IGNORECASE
+    )
     
-    # Healthcare/Biotech
-    'oscar', 'devoted', 'cityblock', 'ro', 'hims', 'cerebral', 'headway',
-    'spring-health', 'modern-health', 'ginger', 'lyra', 'talkspace',
+    if req_match:
+        requirements = req_match.group(1).strip()
+        print(f"   ✓ Requirements section found: {len(requirements)} chars")
+        print(f"\n   Preview:")
+        print(f"   {requirements[:300]}...")
+    else:
+        print("   ⚠ Requirements section NOT clearly marked")
+        print("   Using first 500 chars as proxy:")
+        print(f"   {plain_text[:500]}...")
+        requirements = plain_text[:500]
     
-    # Real Estate/Prop Tech
-    'opendoor', 'offerpad', 'redfin', 'compass', 'zillow', 'trulia', 'apartments',
+    # Analyze technical content
+    print("\n6. TECHNICAL CONTENT ANALYSIS:")
     
-    # Climate/Energy
-    'watershed', 'persefoni', 'patch', 'wren', 'climeworks', 'carbon-direct',
+    # Extract skills mentioned
+    tech_terms = {
+        'Languages': ['Python', 'Java', 'SQL', 'JavaScript', 'C++', 'R', 'Scala'],
+        'ML/Data': ['TensorFlow', 'PyTorch', 'Pandas', 'NumPy', 'Spark', 'Hadoop', 'Kafka'],
+        'Cloud': ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes'],
+        'Databases': ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Cassandra'],
+        'Tools': ['Git', 'Tableau', 'Power BI', 'Airflow', 'dbt'],
+    }
     
-    # Hardware/Robotics
-    'anduril', 'skydio', 'zipline', 'nuro', 'cruise', 'waymo', 'aurora', 'zoox',
-]
-
-def test_greenhouse(company):
-    """Test if company has Greenhouse board."""
-    url = f"https://boards-api.greenhouse.io/v1/boards/{company}/jobs"
-    try:
-        response = requests.get(url, timeout=5)
-        if response.status_code == 200:
-            jobs = response.json().get('jobs', [])
-            return ('greenhouse', company, len(jobs))
-    except:
-        pass
-    return None
-
-def test_ashby(company):
-    """Test if company has Ashby board."""
-    url = f"https://api.ashbyhq.com/posting-api/job-board/{company}"
-    try:
-        response = requests.get(url, timeout=5)
-        if response.status_code == 200:
-            jobs = response.json().get('jobs', [])
-            return ('ashby', company, len(jobs))
-    except:
-        pass
-    return None
-
-def test_lever(company):
-    """Test if company has Lever board."""
-    url = f"https://api.lever.co/v0/postings/{company}"
-    try:
-        response = requests.get(url, timeout=5)
-        if response.status_code == 200:
-            jobs = response.json() if isinstance(response.json(), list) else []
-            return ('lever', company, len(jobs))
-    except:
-        pass
-    return None
-
-def test_smartrecruiters(company):
-    """Test if company has SmartRecruiters board."""
-    url = f"https://api.smartrecruiters.com/v1/companies/{company}/postings"
-    try:
-        response = requests.get(url, timeout=5)
-        if response.status_code == 200:
-            jobs = response.json().get('content', [])
-            return ('smartrecruiters', company, len(jobs))
-    except:
-        pass
-    return None
-
-def test_recruitee(company):
-    """Test if company has Recruitee board."""
-    url = f"https://{company}.recruitee.com/api/offers"
-    try:
-        response = requests.get(url, timeout=5)
-        if response.status_code == 200:
-            jobs = response.json().get('offers', [])
-            return ('recruitee', company, len(jobs))
-    except:
-        pass
-    return None
-
-def test_workable(company):
-    """Test if company has Workable board."""
-    url = f"https://apply.workable.com/api/v1/widget/accounts/{company}"
-    try:
-        response = requests.get(url, timeout=5)
-        if response.status_code == 200:
-            jobs = response.json().get('jobs', [])
-            return ('workable', company, len(jobs))
-    except:
-        pass
-    return None
-
-def test_single_company(company):
-    """Test company across all ATS platforms."""
+    found_tech = {}
+    for category, skills in tech_terms.items():
+        found = [skill for skill in skills if skill.lower() in plain_text.lower()]
+        if found:
+            found_tech[category] = found
+            print(f"   {category}: {', '.join(found)}")
     
-    # Test all platforms
-    for test_func in [test_greenhouse, test_ashby, test_lever, test_smartrecruiters, test_recruitee, test_workable]:
-        result = test_func(company)
-        if result:
-            return result
+    if not found_tech:
+        print("   ⚠ No standard technical terms detected")
     
-    return None
+    # Extract experience requirements
+    print("\n7. EXPERIENCE REQUIREMENTS:")
+    
+    exp_patterns = [
+        r'(\d+)\+?\s*years?\s*of\s*experience',
+        r'minimum\s*(\d+)\s*years?',
+        r'at least\s*(\d+)\s*years?',
+    ]
+    
+    found_exp_reqs = False
+    for pattern in exp_patterns:
+        matches = re.findall(pattern, plain_text, re.IGNORECASE)
+        if matches:
+            for years in matches:
+                print(f"   Found: {years}+ years required")
+                found_exp_reqs = True
+    
+    if not found_exp_reqs:
+        print("   ✓ No explicit experience requirement (good for entry-level)")
+    
+    # Extract degree requirements
+    print("\n8. EDUCATION REQUIREMENTS:")
+    
+    degree_patterns = [
+        r'(Bachelor|BS|BA|Master|MS|MA|PhD|Doctorate)',
+        r'degree in ([\w\s]+)',
+    ]
+    
+    for pattern in degree_patterns:
+        matches = re.findall(pattern, plain_text, re.IGNORECASE)
+        if matches:
+            print(f"   Required: {', '.join(matches[:3])}")
+            break
+    else:
+        print("   ⚠ No clear degree requirement found")
+    
+    # Check for red flags
+    print("\n9. RED FLAGS (deal breakers):")
+    
+    red_flags = {
+        'Senior role': ['senior', 'staff', 'principal', 'lead'],
+        'Too much experience': ['5+ years', '7+ years', '10+ years'],
+        'Management': ['manage team', 'lead team', 'direct reports'],
+        'Advanced degree': ['phd required', 'doctorate required'],
+    }
+    
+    flags_found = []
+    for flag_name, keywords in red_flags.items():
+        for keyword in keywords:
+            if keyword.lower() in plain_text.lower():
+                flags_found.append(f"{flag_name}: '{keyword}'")
+                break
+    
+    if flags_found:
+        print("   ✗ FOUND:")
+        for flag in flags_found:
+            print(f"     - {flag}")
+    else:
+        print("   ✓ No red flags - job appears entry-level appropriate")
+    
+    # Summary
+    print("\n" + "=" * 70)
+    print("DATA QUALITY SUMMARY")
+    print("=" * 70)
+    
+    quality_score = 0
+    
+    if description:
+        quality_score += 30
+        print("✓ Has description (30 pts)")
+    
+    if sections_found:
+        quality_score += 20
+        print(f"✓ Has structured sections (20 pts)")
+    
+    if found_tech:
+        quality_score += 30
+        print(f"✓ Has technical requirements (30 pts)")
+    
+    if not flags_found:
+        quality_score += 20
+        print(f"✓ Entry-level appropriate (20 pts)")
+    
+    print(f"\nData Quality Score: {quality_score}/100")
+    
+    if quality_score >= 80:
+        print("VERDICT: Excellent data - can score accurately")
+    elif quality_score >= 60:
+        print("VERDICT: Good data - can score reasonably well")
+    else:
+        print("VERDICT: Poor data - scoring will be unreliable")
+    
+    return {
+        'description_length': len(description),
+        'has_sections': len(sections_found) > 0,
+        'technical_terms': found_tech,
+        'red_flags': flags_found,
+        'quality_score': quality_score,
+        'plain_text': plain_text
+    }
 
 def main():
-    """Discover new companies."""
+    """Diagnose all jobs in database."""
     
     print("=" * 70)
-    print(f"DISCOVERING TECH COMPANIES ACROSS ALL ATS PLATFORMS")
-    print(f"Testing {len(TECH_COMPANIES)} companies...")
+    print("DIAGNOSTIC: WHAT DATA DO WE ACTUALLY HAVE?")
     print("=" * 70)
-    print("\nThis will take 3-5 minutes...\n")
     
-    discoveries = []
+    db = SessionLocal()
     
-    # Test in parallel
-    with ThreadPoolExecutor(max_workers=30) as executor:
-        future_to_company = {
-            executor.submit(test_single_company, company): company 
-            for company in TECH_COMPANIES
-        }
+    try:
+        # Get all data-related jobs
+        jobs = db.query(Job).filter(
+            Job.title.ilike('%data%')
+        ).limit(8).all()
         
-        completed = 0
-        for future in as_completed(future_to_company):
-            company = future_to_company[future]
-            result = future.result()
-            completed += 1
+        if not jobs:
+            print("\n✗ No jobs in database")
+            return
+        
+        print(f"\nAnalyzing {len(jobs)} jobs...\n")
+        
+        all_analyses = []
+        
+        for job in jobs:
+            analysis = analyze_single_job(job)
+            if analysis:
+                all_analyses.append({
+                    'job': f"{job.title} @ {job.company}",
+                    **analysis
+                })
+        
+        # Overall summary
+        print("\n" + "=" * 70)
+        print("OVERALL DATA QUALITY ASSESSMENT")
+        print("=" * 70)
+        
+        if all_analyses:
+            avg_quality = sum(a['quality_score'] for a in all_analyses) / len(all_analyses)
             
-            if result:
-                ats, identifier, job_count = result
-                if job_count > 0:
-                    discoveries.append((ats, identifier, job_count))
-                    print(f"[{completed}/{len(TECH_COMPANIES)}] FOUND: {identifier} ({ats}) - {job_count} jobs")
+            with_sections = sum(1 for a in all_analyses if a['has_sections'])
+            with_tech = sum(1 for a in all_analyses if a['technical_terms'])
+            with_red_flags = sum(1 for a in all_analyses if a['red_flags'])
             
-            if completed % 20 == 0:
-                print(f"  ... {completed}/{len(TECH_COMPANIES)} tested")
-    
-    # Sort by job count
-    discoveries.sort(key=lambda x: x[2], reverse=True)
-    
-    print("\n" + "=" * 70)
-    print(f"DISCOVERIES: {len(discoveries)} companies found")
-    print("=" * 70)
-    
-    # Group by ATS
-    by_ats = {}
-    for ats, identifier, job_count in discoveries:
-        if ats not in by_ats:
-            by_ats[ats] = []
-        by_ats[ats].append((identifier, job_count))
-    
-    # Print by ATS
-    for ats in ['greenhouse', 'ashby', 'lever', 'smartrecruiters', 'recruitee', 'workable']:
-        if ats in by_ats:
-            companies = by_ats[ats]
-            total_jobs = sum(c[1] for c in companies)
+            print(f"\nAverage data quality: {avg_quality:.1f}/100")
+            print(f"Jobs with clear sections: {with_sections}/{len(all_analyses)}")
+            print(f"Jobs with technical requirements: {with_tech}/{len(all_analyses)}")
+            print(f"Jobs with red flags: {with_red_flags}/{len(all_analyses)}")
             
-            print(f"\n{ats.upper()}: {len(companies)} companies, {total_jobs} total jobs")
-            print("-" * 70)
+            print("\n" + "=" * 70)
+            print("CONCLUSIONS:")
+            print("=" * 70)
             
-            for identifier, job_count in companies:
-                print(f"  {identifier}: {job_count} jobs")
-    
-    # Save to YAML format
-    print("\n" + "=" * 70)
-    print("YAML FORMAT (add to companies.yaml)")
-    print("=" * 70)
-    
-    for ats, identifier, job_count in discoveries[:50]:  # Top 50
-        print(f"""  {identifier}:
-    ats: {ats}
-    identifier: {identifier}  # {job_count} jobs
-""")
+            if avg_quality >= 70:
+                print("✓ API data is high quality - scoring will be accurate")
+                print("✓ Descriptions have structure we can parse")
+                print("✓ Can build reliable feedback loop")
+            elif avg_quality >= 50:
+                print("⚠ API data is moderate - scoring somewhat reliable")
+                print("⚠ May need better extraction methods")
+            else:
+                print("✗ API data is poor - scoring unreliable")
+                print("✗ Need to improve description fetching")
+            
+            print("\n" + "=" * 70)
+            print("NEXT STEPS:")
+            print("=" * 70)
+            
+            if avg_quality >= 60:
+                print("1. Build improved scoring with synonym expansion")
+                print("2. Test feedback loop with Gemini")
+                print("3. Validate on real applications")
+            else:
+                print("1. Fix description fetching first")
+                print("2. Verify APIs return complete data")
+                print("3. Then proceed with scoring")
+        
+    finally:
+        db.close()
 
 if __name__ == "__main__":
     main()
