@@ -1,0 +1,127 @@
+companies:
+  monzo:
+    ats: greenhouse
+    identifier: monzo
+  n26:
+    ats: greenhouse
+    identifier: n26
+  public:
+    ats: greenhouse
+    identifier: public
+  block:
+    ats: greenhouse
+    identifier: block
+  adyen:
+    ats: greenhouse
+    identifier: adyen
+  marqeta:
+    ats: greenhouse
+    identifier: marqeta
+  gocardless:
+    ats: greenhouse
+    identifier: gocardless
+  blockchain:
+    ats: greenhouse
+    identifier: blockchain
+  nansen:
+    ats: greenhouse
+    identifier: nansen
+  messari:
+    ats: greenhouse
+    identifier: messari
+  paradigm:
+    ats: greenhouse
+    identifier: paradigm
+  zora:
+    ats: greenhouse
+    identifier: zora
+  singlestore:
+    ats: greenhouse
+    identifier: singlestore
+  aerospike:
+    ats: greenhouse
+    identifier: aerospike
+  torq:
+    ats: greenhouse
+    identifier: torq
+  tines:
+    ats: greenhouse
+    identifier: tines
+  bitwarden:
+    ats: greenhouse
+    identifier: bitwarden
+  mercari:
+    ats: greenhouse
+    identifier: mercari
+  offerup:
+    ats: greenhouse
+    identifier: offerup
+  freenome:
+    ats: greenhouse
+    identifier: freenome
+  anyscale_ash:
+    ats: ashby
+    identifier: anyscale
+  baseten:
+    ats: ashby
+    identifier: baseten
+  beam:
+    ats: ashby
+    identifier: beam
+  railway_ash:
+    ats: ashby
+    identifier: railway
+  replit_ash:
+    ats: ashby
+    identifier: replit
+  coder:
+    ats: ashby
+    identifier: coder
+  electric_sql:
+    ats: ashby
+    identifier: electric
+  griffin:
+    ats: ashby
+    identifier: griffin
+  mollie:
+    ats: ashby
+    identifier: mollie
+  tactiq:
+    ats: ashby
+    identifier: tactiq
+  fathom:
+    ats: ashby
+    identifier: fathom
+  granola:
+    ats: ashby
+    identifier: granola
+  orca_ash:
+    ats: ashby
+    identifier: orca
+  motherduck:
+    ats: ashby
+    identifier: motherduck
+  lightdash:
+    ats: ashby
+    identifier: lightdash
+  count:
+    ats: ashby
+    identifier: count
+  glide:
+    ats: lever
+    identifier: glide
+  scaleway:
+    ats: lever
+    identifier: scaleway
+  x:
+    ats: smartrecruiters
+    identifier: x
+  servicenow:
+    ats: smartrecruiters
+    identifier: servicenow
+  freshworks:
+    ats: smartrecruiters
+    identifier: freshworks
+  invision:
+    ats: recruitee
+    identifier: invision

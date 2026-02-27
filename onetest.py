@@ -1,307 +1,172 @@
-"""Diagnose what data our APIs actually return vs what we need."""
+"""
+BATCH COMPANY VALIDATOR
+Tests all companies from exhaustive list and saves working ones to newlyfound.yaml
+
+USAGE:
+1. Copy the YAML sections from exhaustive_companies.txt
+2. Paste them into a file called 'companies_to_test.yaml' (create this file)
+3. Run: python batch_test.py
+4. Wait for results (will take ~30-60 minutes with rate limiting)
+5. Copy working companies from newlyfound.yaml to your main companies.yaml
+"""
+
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).parent.parent))
+import time
+import yaml
+import requests
 
-from src.database.models import SessionLocal, Job
-from src.utils.description_fetcher import fetch_job_description
-import re
-from collections import Counter
+# Add your project to path
+sys.path.insert(0, str(Path(__file__).parent))
 
-def analyze_single_job(job):
-    """Deep analysis of one job's available data."""
-    
-    print("\n" + "=" * 70)
-    print(f"JOB ANALYSIS: {job.title} @ {job.company}")
-    print("=" * 70)
-    
-    # What we have in database
-    print("\n1. DATABASE FIELDS:")
-    print(f"   Job ID: {job.job_id}")
-    print(f"   Title: {job.title}")
-    print(f"   Company: {job.company}")
-    print(f"   Location: {job.location}")
-    print(f"   ATS: {job.ats}")
-    print(f"   URL: {job.url}")
-    print(f"   Posted: {job.posted_at}")
-    print(f"   Departments: {job.departments}")
-    
-    # Fetch full description
-    print("\n2. FETCHING FULL DESCRIPTION:")
-    description = fetch_job_description(job)
-    
-    if not description:
-        print("   ✗ NO DESCRIPTION AVAILABLE")
-        return None
-    
-    print(f"   ✓ Description fetched: {len(description)} chars")
-    
-    # Analyze description content
-    print("\n3. DESCRIPTION CONTENT ANALYSIS:")
-    
-    # Check if HTML or plain text
-    if '<' in description and '>' in description:
-        print("   Format: HTML")
-        
-        # Count HTML tags
-        tags = re.findall(r'<(\w+)', description)
-        tag_counts = Counter(tags)
-        print(f"   HTML tags found: {dict(tag_counts.most_common(5))}")
-        
-        # Extract text from HTML
-        from bs4 import BeautifulSoup
-        soup = BeautifulSoup(description, 'html.parser')
-        plain_text = soup.get_text(separator=' ', strip=True)
-        
-        print(f"   Plain text after HTML removal: {len(plain_text)} chars")
-    else:
-        print("   Format: Plain text")
-        plain_text = description
-    
-    # Analyze structure
-    print("\n4. DESCRIPTION STRUCTURE:")
-    
-    # Look for common sections
-    sections_found = {}
-    
-    section_patterns = {
-        'Requirements': r'(?:REQUIREMENTS?|QUALIFICATIONS?|WHAT WE.RE LOOKING FOR|YOU HAVE)',
-        'Responsibilities': r'(?:RESPONSIBILITIES|WHAT YOU.LL DO|THE ROLE|YOUR IMPACT)',
-        'About': r'(?:ABOUT US|ABOUT THE COMPANY|WHO WE ARE)',
-        'Benefits': r'(?:BENEFITS|WHAT WE OFFER|PERKS)',
-        'Experience': r'(?:EXPERIENCE|YEARS OF EXPERIENCE)',
-        'Skills': r'(?:SKILLS|TECHNICAL REQUIREMENTS|TOOLS)',
-    }
-    
-    for section_name, pattern in section_patterns.items():
-        if re.search(pattern, plain_text, re.IGNORECASE):
-            sections_found[section_name] = True
-            print(f"   ✓ Has {section_name} section")
-    
-    if not sections_found:
-        print("   ⚠ No clear sections detected")
-    
-    # Extract requirements section
-    print("\n5. REQUIREMENTS EXTRACTION:")
-    
-    req_match = re.search(
-        r'(?:REQUIREMENTS?|QUALIFICATIONS?|WHAT WE.RE LOOKING FOR)(.*?)(?:RESPONSIBILITIES|BENEFITS|ABOUT|$)',
-        plain_text,
-        re.DOTALL | re.IGNORECASE
-    )
-    
-    if req_match:
-        requirements = req_match.group(1).strip()
-        print(f"   ✓ Requirements section found: {len(requirements)} chars")
-        print(f"\n   Preview:")
-        print(f"   {requirements[:300]}...")
-    else:
-        print("   ⚠ Requirements section NOT clearly marked")
-        print("   Using first 500 chars as proxy:")
-        print(f"   {plain_text[:500]}...")
-        requirements = plain_text[:500]
-    
-    # Analyze technical content
-    print("\n6. TECHNICAL CONTENT ANALYSIS:")
-    
-    # Extract skills mentioned
-    tech_terms = {
-        'Languages': ['Python', 'Java', 'SQL', 'JavaScript', 'C++', 'R', 'Scala'],
-        'ML/Data': ['TensorFlow', 'PyTorch', 'Pandas', 'NumPy', 'Spark', 'Hadoop', 'Kafka'],
-        'Cloud': ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes'],
-        'Databases': ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Cassandra'],
-        'Tools': ['Git', 'Tableau', 'Power BI', 'Airflow', 'dbt'],
-    }
-    
-    found_tech = {}
-    for category, skills in tech_terms.items():
-        found = [skill for skill in skills if skill.lower() in plain_text.lower()]
-        if found:
-            found_tech[category] = found
-            print(f"   {category}: {', '.join(found)}")
-    
-    if not found_tech:
-        print("   ⚠ No standard technical terms detected")
-    
-    # Extract experience requirements
-    print("\n7. EXPERIENCE REQUIREMENTS:")
-    
-    exp_patterns = [
-        r'(\d+)\+?\s*years?\s*of\s*experience',
-        r'minimum\s*(\d+)\s*years?',
-        r'at least\s*(\d+)\s*years?',
-    ]
-    
-    found_exp_reqs = False
-    for pattern in exp_patterns:
-        matches = re.findall(pattern, plain_text, re.IGNORECASE)
-        if matches:
-            for years in matches:
-                print(f"   Found: {years}+ years required")
-                found_exp_reqs = True
-    
-    if not found_exp_reqs:
-        print("   ✓ No explicit experience requirement (good for entry-level)")
-    
-    # Extract degree requirements
-    print("\n8. EDUCATION REQUIREMENTS:")
-    
-    degree_patterns = [
-        r'(Bachelor|BS|BA|Master|MS|MA|PhD|Doctorate)',
-        r'degree in ([\w\s]+)',
-    ]
-    
-    for pattern in degree_patterns:
-        matches = re.findall(pattern, plain_text, re.IGNORECASE)
-        if matches:
-            print(f"   Required: {', '.join(matches[:3])}")
-            break
-    else:
-        print("   ⚠ No clear degree requirement found")
-    
-    # Check for red flags
-    print("\n9. RED FLAGS (deal breakers):")
-    
-    red_flags = {
-        'Senior role': ['senior', 'staff', 'principal', 'lead'],
-        'Too much experience': ['5+ years', '7+ years', '10+ years'],
-        'Management': ['manage team', 'lead team', 'direct reports'],
-        'Advanced degree': ['phd required', 'doctorate required'],
-    }
-    
-    flags_found = []
-    for flag_name, keywords in red_flags.items():
-        for keyword in keywords:
-            if keyword.lower() in plain_text.lower():
-                flags_found.append(f"{flag_name}: '{keyword}'")
-                break
-    
-    if flags_found:
-        print("   ✗ FOUND:")
-        for flag in flags_found:
-            print(f"     - {flag}")
-    else:
-        print("   ✓ No red flags - job appears entry-level appropriate")
-    
-    # Summary
-    print("\n" + "=" * 70)
-    print("DATA QUALITY SUMMARY")
-    print("=" * 70)
-    
-    quality_score = 0
-    
-    if description:
-        quality_score += 30
-        print("✓ Has description (30 pts)")
-    
-    if sections_found:
-        quality_score += 20
-        print(f"✓ Has structured sections (20 pts)")
-    
-    if found_tech:
-        quality_score += 30
-        print(f"✓ Has technical requirements (30 pts)")
-    
-    if not flags_found:
-        quality_score += 20
-        print(f"✓ Entry-level appropriate (20 pts)")
-    
-    print(f"\nData Quality Score: {quality_score}/100")
-    
-    if quality_score >= 80:
-        print("VERDICT: Excellent data - can score accurately")
-    elif quality_score >= 60:
-        print("VERDICT: Good data - can score reasonably well")
-    else:
-        print("VERDICT: Poor data - scoring will be unreliable")
-    
-    return {
-        'description_length': len(description),
-        'has_sections': len(sections_found) > 0,
-        'technical_terms': found_tech,
-        'red_flags': flags_found,
-        'quality_score': quality_score,
-        'plain_text': plain_text
-    }
+from src.scrapers.greenhouse import GreenhouseScraper
+from src.scrapers.ashby import AshbyScraper
+from src.scrapers.lever import LeverScraper
+from src.scrapers.smartrecruiters import SmartRecruitersScraper
+from src.scrapers.recruitee import RecruiteeScraper
 
-def main():
-    """Diagnose all jobs in database."""
-    
-    print("=" * 70)
-    print("DIAGNOSTIC: WHAT DATA DO WE ACTUALLY HAVE?")
-    print("=" * 70)
-    
-    db = SessionLocal()
-    
+# ANSI colors
+GREEN = '\033[92m'
+RED = '\033[91m'
+YELLOW = '\033[93m'
+BLUE = '\033[94m'
+RESET = '\033[0m'
+
+
+def test_company(name, ats, identifier):
+    """Test if a company returns valid jobs."""
     try:
-        # Get all data-related jobs
-        jobs = db.query(Job).filter(
-            Job.title.ilike('%data%')
-        ).limit(8).all()
+        # Create appropriate scraper
+        if ats == 'greenhouse':
+            scraper = GreenhouseScraper(identifier)
+        elif ats == 'ashby':
+            scraper = AshbyScraper(identifier)
+        elif ats == 'lever':
+            scraper = LeverScraper(identifier)
+        elif ats == 'smartrecruiters':
+            scraper = SmartRecruitersScraper(identifier)
+        elif ats == 'recruitee':
+            scraper = RecruiteeScraper(identifier)
+        else:
+            return False, 0, f"Unknown ATS: {ats}"
         
-        if not jobs:
-            print("\n✗ No jobs in database")
-            return
+        # Fetch jobs
+        jobs = scraper.fetch_jobs()
         
-        print(f"\nAnalyzing {len(jobs)} jobs...\n")
+        if jobs and len(jobs) > 0:
+            return True, len(jobs), None
+        return False, 0, "No jobs found"
         
-        all_analyses = []
+    except Exception as e:
+        return False, 0, str(e)
+
+
+def batch_validate(input_file='companies_to_test.yaml', output_file='newlyfound.yaml'):
+    """Validate all companies and save working ones."""
+    
+    print(f"\n{BLUE}{'='*70}{RESET}")
+    print(f"{BLUE}BATCH COMPANY VALIDATOR{RESET}")
+    print(f"{BLUE}{'='*70}{RESET}\n")
+    
+    # Load companies to test
+    try:
+        with open(input_file, 'r') as f:
+            data = yaml.safe_load(f)
+            companies_to_test = data.get('companies', data)  # Handle both formats
+    except FileNotFoundError:
+        print(f"{RED}✗ File not found: {input_file}{RESET}")
+        print(f"\n{YELLOW}INSTRUCTIONS:{RESET}")
+        print(f"1. Create a file called '{input_file}'")
+        print(f"2. Copy YAML sections from exhaustive_companies.txt into it")
+        print(f"3. Make sure it starts with 'companies:' or just list companies directly")
+        print(f"4. Run this script again")
+        return
+    except Exception as e:
+        print(f"{RED}✗ Error loading {input_file}: {e}{RESET}")
+        return
+    
+    total = len(companies_to_test)
+    print(f"Testing {BLUE}{total}{RESET} companies...\n")
+    print(f"{YELLOW}This will take approximately {total * 0.5 / 60:.0f} minutes with rate limiting{RESET}\n")
+    
+    working_companies = {}
+    failed_companies = []
+    
+    for i, (name, config) in enumerate(companies_to_test.items(), 1):
+        ats = config.get('ats', '').lower()
+        identifier = config.get('identifier', '')
         
-        for job in jobs:
-            analysis = analyze_single_job(job)
-            if analysis:
-                all_analyses.append({
-                    'job': f"{job.title} @ {job.company}",
-                    **analysis
-                })
+        if not ats or not identifier:
+            print(f"{RED}✗ SKIP{RESET} [{i}/{total}] {name}: Missing ATS or identifier")
+            failed_companies.append((name, "Missing config"))
+            continue
         
-        # Overall summary
-        print("\n" + "=" * 70)
-        print("OVERALL DATA QUALITY ASSESSMENT")
-        print("=" * 70)
+        # Test the company
+        is_valid, job_count, error = test_company(name, ats, identifier)
         
-        if all_analyses:
-            avg_quality = sum(a['quality_score'] for a in all_analyses) / len(all_analyses)
-            
-            with_sections = sum(1 for a in all_analyses if a['has_sections'])
-            with_tech = sum(1 for a in all_analyses if a['technical_terms'])
-            with_red_flags = sum(1 for a in all_analyses if a['red_flags'])
-            
-            print(f"\nAverage data quality: {avg_quality:.1f}/100")
-            print(f"Jobs with clear sections: {with_sections}/{len(all_analyses)}")
-            print(f"Jobs with technical requirements: {with_tech}/{len(all_analyses)}")
-            print(f"Jobs with red flags: {with_red_flags}/{len(all_analyses)}")
-            
-            print("\n" + "=" * 70)
-            print("CONCLUSIONS:")
-            print("=" * 70)
-            
-            if avg_quality >= 70:
-                print("✓ API data is high quality - scoring will be accurate")
-                print("✓ Descriptions have structure we can parse")
-                print("✓ Can build reliable feedback loop")
-            elif avg_quality >= 50:
-                print("⚠ API data is moderate - scoring somewhat reliable")
-                print("⚠ May need better extraction methods")
-            else:
-                print("✗ API data is poor - scoring unreliable")
-                print("✗ Need to improve description fetching")
-            
-            print("\n" + "=" * 70)
-            print("NEXT STEPS:")
-            print("=" * 70)
-            
-            if avg_quality >= 60:
-                print("1. Build improved scoring with synonym expansion")
-                print("2. Test feedback loop with Gemini")
-                print("3. Validate on real applications")
-            else:
-                print("1. Fix description fetching first")
-                print("2. Verify APIs return complete data")
-                print("3. Then proceed with scoring")
+        if is_valid:
+            working_companies[name] = {
+                'ats': ats,
+                'identifier': identifier
+            }
+            print(f"{GREEN}✓ PASS{RESET} [{i}/{total}] {name} ({ats}): {job_count} jobs")
+        else:
+            failed_companies.append((name, error))
+            print(f"{RED}✗ FAIL{RESET} [{i}/{total}] {name} ({ats}): {error[:50]}")
         
-    finally:
-        db.close()
+        # Rate limiting - 0.5 seconds between requests
+        if i < total:
+            time.sleep(0.5)
+        
+        # Progress update every 20 companies
+        if i % 20 == 0:
+            print(f"\n{BLUE}Progress: {i}/{total} tested, {len(working_companies)} working{RESET}\n")
+    
+    # Save results
+    print(f"\n{BLUE}{'='*70}{RESET}")
+    print(f"{BLUE}SAVING RESULTS{RESET}")
+    print(f"{BLUE}{'='*70}{RESET}\n")
+    
+    if working_companies:
+        # Save to YAML
+        output_data = {'companies': working_companies}
+        
+        with open(output_file, 'w') as f:
+            yaml.dump(output_data, f, default_flow_style=False, sort_keys=False)
+        
+        print(f"{GREEN}✓ Saved {len(working_companies)} working companies to {output_file}{RESET}\n")
+        
+        # Print summary by ATS
+        ats_counts = {}
+        for name, config in working_companies.items():
+            ats = config['ats']
+            ats_counts[ats] = ats_counts.get(ats, 0) + 1
+        
+        print(f"{BLUE}Breakdown by ATS:{RESET}")
+        for ats, count in sorted(ats_counts.items()):
+            print(f"  {ats}: {count} companies")
+    else:
+        print(f"{YELLOW}⚠ No working companies found{RESET}")
+    
+    # Print failed summary
+    if failed_companies:
+        print(f"\n{RED}Failed: {len(failed_companies)} companies{RESET}")
+        
+        # Save failed list for reference
+        with open('failed_companies.txt', 'w') as f:
+            for name, error in failed_companies:
+                f.write(f"{name}: {error}\n")
+        print(f"{YELLOW}→ Failed companies saved to failed_companies.txt{RESET}")
+    
+    print(f"\n{BLUE}{'='*70}{RESET}")
+    print(f"{GREEN}VALIDATION COMPLETE!{RESET}")
+    print(f"{BLUE}{'='*70}{RESET}\n")
+    print(f"Next steps:")
+    print(f"1. Open {output_file}")
+    print(f"2. Copy the companies section")
+    print(f"3. Paste into your main companies.yaml")
+    print()
+
 
 if __name__ == "__main__":
-    main()
+    batch_validate()

@@ -1,0 +1,1719 @@
+companies:
+  # ========== GREENHOUSE COMPANIES ==========
+  
+  # AI/ML
+  scale:
+    ats: greenhouse
+    identifier: scale
+  
+  adept:
+    ats: greenhouse
+    identifier: adept
+  
+  inflection:
+    ats: greenhouse
+    identifier: inflection
+  
+  stability:
+    ats: greenhouse
+    identifier: stability
+  
+  midjourney:
+    ats: greenhouse
+    identifier: midjourney
+  
+  huggingface:
+    ats: greenhouse
+    identifier: huggingface
+  
+  together:
+    ats: greenhouse
+    identifier: together
+  
+  anyscale:
+    ats: greenhouse
+    identifier: anyscale
+  
+  wandb:
+    ats: greenhouse
+    identifier: wandb
+  
+  humanloop:
+    ats: greenhouse
+    identifier: humanloop
+  
+  # Fintech
+  klarna:
+    ats: greenhouse
+    identifier: klarna
+  
+  revolut:
+    ats: greenhouse
+    identifier: revolut
+  
+  dave:
+    ats: greenhouse
+    identifier: dave
+  
+  current:
+    ats: greenhouse
+    identifier: current
+  
+  aspiration:
+    ats: greenhouse
+    identifier: aspiration
+  
+  monzo:
+    ats: greenhouse
+    identifier: monzo
+  
+  n26:
+    ats: greenhouse
+    identifier: n26
+  
+  acorns:
+    ats: greenhouse
+    identifier: acorns
+  
+  stash:
+    ats: greenhouse
+    identifier: stash
+  
+  wealthsimple:
+    ats: greenhouse
+    identifier: wealthsimple
+  
+  personalcapital:
+    ats: greenhouse
+    identifier: personalcapital
+  
+  m1finance:
+    ats: greenhouse
+    identifier: m1finance
+  
+  public:
+    ats: greenhouse
+    identifier: public
+  
+  cashapp:
+    ats: greenhouse
+    identifier: cashapp
+  
+  block:
+    ats: greenhouse
+    identifier: block
+  
+  square:
+    ats: greenhouse
+    identifier: square
+  
+  checkout:
+    ats: greenhouse
+    identifier: checkout
+  
+  adyen:
+    ats: greenhouse
+    identifier: adyen
+  
+  marqeta:
+    ats: greenhouse
+    identifier: marqeta
+  
+  razorpay:
+    ats: greenhouse
+    identifier: razorpay
+  
+  gocardless:
+    ats: greenhouse
+    identifier: gocardless
+  
+  # Crypto/Web3
+  kraken:
+    ats: greenhouse
+    identifier: kraken
+  
+  blockchain:
+    ats: greenhouse
+    identifier: blockchain
+  
+  circle:
+    ats: greenhouse
+    identifier: circle
+  
+  chainalysis:
+    ats: greenhouse
+    identifier: chainalysis
+  
+  elliptic:
+    ats: greenhouse
+    identifier: elliptic
+  
+  nansen:
+    ats: greenhouse
+    identifier: nansen
+  
+  dune:
+    ats: greenhouse
+    identifier: dune
+  
+  messari:
+    ats: greenhouse
+    identifier: messari
+  
+  opensea:
+    ats: greenhouse
+    identifier: opensea
+  
+  magiceden:
+    ats: greenhouse
+    identifier: magiceden
+  
+  metamask:
+    ats: greenhouse
+    identifier: metamask
+  
+  paradigm:
+    ats: greenhouse
+    identifier: paradigm
+  
+  foundation:
+    ats: greenhouse
+    identifier: foundation
+  
+  zora:
+    ats: greenhouse
+    identifier: zora
+  
+  # Databases
+  timescale:
+    ats: greenhouse
+    identifier: timescale
+  
+  couchbase:
+    ats: greenhouse
+    identifier: couchbase
+  
+  fauna:
+    ats: greenhouse
+    identifier: fauna
+  
+  cockroachdb:
+    ats: greenhouse
+    identifier: cockroachdb
+  
+  singlestore:
+    ats: greenhouse
+    identifier: singlestore
+  
+  influxdata:
+    ats: greenhouse
+    identifier: influxdata
+  
+  aerospike:
+    ats: greenhouse
+    identifier: aerospike
+  
+  rockset:
+    ats: greenhouse
+    identifier: rockset
+  
+  pinecone:
+    ats: greenhouse
+    identifier: pinecone
+  
+  weaviate:
+    ats: greenhouse
+    identifier: weaviate
+  
+  qdrant:
+    ats: greenhouse
+    identifier: qdrant
+  
+  milvus:
+    ats: greenhouse
+    identifier: milvus
+  
+  chroma:
+    ats: greenhouse
+    identifier: chroma
+  
+  # Data Infrastructure
+  airbyte:
+    ats: greenhouse
+    identifier: airbyte
+  
+  census:
+    ats: greenhouse
+    identifier: census
+  
+  rudderstack:
+    ats: greenhouse
+    identifier: rudderstack
+  
+  mparticle:
+    ats: greenhouse
+    identifier: mparticle
+  
+  segment:
+    ats: greenhouse
+    identifier: segment
+  
+  astronomer:
+    ats: greenhouse
+    identifier: astronomer
+  
+  prefect:
+    ats: greenhouse
+    identifier: prefect
+  
+  dagster:
+    ats: greenhouse
+    identifier: dagster
+  
+  mage:
+    ats: greenhouse
+    identifier: mage
+  
+  hex:
+    ats: greenhouse
+    identifier: hex
+  
+  mode:
+    ats: greenhouse
+    identifier: mode
+  
+  looker:
+    ats: greenhouse
+    identifier: looker
+  
+  thoughtspot:
+    ats: greenhouse
+    identifier: thoughtspot
+  
+  sigma:
+    ats: greenhouse
+    identifier: sigma
+  
+  domo:
+    ats: greenhouse
+    identifier: domo
+  
+  # DevTools/Infrastructure
+  replit:
+    ats: greenhouse
+    identifier: replit
+  
+  gitpod:
+    ats: greenhouse
+    identifier: gitpod
+  
+  codesandbox:
+    ats: greenhouse
+    identifier: codesandbox
+  
+  glitch:
+    ats: greenhouse
+    identifier: glitch
+  
+  fly:
+    ats: greenhouse
+    identifier: fly
+  
+  cyclic:
+    ats: greenhouse
+    identifier: cyclic
+  
+  deno:
+    ats: greenhouse
+    identifier: deno
+  
+  bun:
+    ats: greenhouse
+    identifier: bun
+  
+  pulumi:
+    ats: greenhouse
+    identifier: pulumi
+  
+  spacelift:
+    ats: greenhouse
+    identifier: spacelift
+  
+  env0:
+    ats: greenhouse
+    identifier: env0
+  
+  terraform:
+    ats: greenhouse
+    identifier: terraform
+  
+  ansible:
+    ats: greenhouse
+    identifier: ansible
+  
+  puppet:
+    ats: greenhouse
+    identifier: puppet
+  
+  chef:
+    ats: greenhouse
+    identifier: chef
+  
+  atlantis:
+    ats: greenhouse
+    identifier: atlantis
+  
+  # Observability/Monitoring
+  grafana:
+    ats: greenhouse
+    identifier: grafana
+  
+  prometheus:
+    ats: greenhouse
+    identifier: prometheus
+  
+  lightstep:
+    ats: greenhouse
+    identifier: lightstep
+  
+  signoz:
+    ats: greenhouse
+    identifier: signoz
+  
+  appdynamics:
+    ats: greenhouse
+    identifier: appdynamics
+  
+  dynatrace:
+    ats: greenhouse
+    identifier: dynatrace
+  
+  splunk:
+    ats: greenhouse
+    identifier: splunk
+  
+  sumo:
+    ats: greenhouse
+    identifier: sumo
+  
+  coralogix:
+    ats: greenhouse
+    identifier: coralogix
+  
+  logdna:
+    ats: greenhouse
+    identifier: logdna
+  
+  papertrail:
+    ats: greenhouse
+    identifier: papertrail
+  
+  rollbar:
+    ats: greenhouse
+    identifier: rollbar
+  
+  bugsnag:
+    ats: greenhouse
+    identifier: bugsnag
+  
+  raygun:
+    ats: greenhouse
+    identifier: raygun
+  
+  # Security
+  snyk:
+    ats: greenhouse
+    identifier: snyk
+  
+  lacework:
+    ats: greenhouse
+    identifier: lacework
+  
+  wiz:
+    ats: greenhouse
+    identifier: wiz
+  
+  aqua:
+    ats: greenhouse
+    identifier: aqua
+  
+  prisma:
+    ats: greenhouse
+    identifier: prisma
+  
+  fortanix:
+    ats: greenhouse
+    identifier: fortanix
+  
+  torq:
+    ats: greenhouse
+    identifier: torq
+  
+  tines:
+    ats: greenhouse
+    identifier: tines
+  
+  swimlane:
+    ats: greenhouse
+    identifier: swimlane
+  
+  crowdstrike:
+    ats: greenhouse
+    identifier: crowdstrike
+  
+  sentinelone:
+    ats: greenhouse
+    identifier: sentinelone
+  
+  cyberark:
+    ats: greenhouse
+    identifier: cyberark
+  
+  bitwarden:
+    ats: greenhouse
+    identifier: bitwarden
+  
+  onepassword:
+    ats: greenhouse
+    identifier: 1password
+  
+  keeper:
+    ats: greenhouse
+    identifier: keeper
+  
+  duo:
+    ats: greenhouse
+    identifier: duo
+  
+  auth0:
+    ats: greenhouse
+    identifier: auth0
+  
+  frontegg:
+    ats: greenhouse
+    identifier: frontegg
+  
+  descope:
+    ats: greenhouse
+    identifier: descope
+  
+  transmit:
+    ats: greenhouse
+    identifier: transmit
+  
+  # Productivity/SaaS
+  coda:
+    ats: greenhouse
+    identifier: coda
+  
+  monday:
+    ats: greenhouse
+    identifier: monday
+  
+  lucid:
+    ats: greenhouse
+    identifier: lucid
+  
+  whimsical:
+    ats: greenhouse
+    identifier: whimsical
+  
+  excalidraw:
+    ats: greenhouse
+    identifier: excalidraw
+  
+  mural:
+    ats: greenhouse
+    identifier: mural
+  
+  pitch:
+    ats: greenhouse
+    identifier: pitch
+  
+  beautiful:
+    ats: greenhouse
+    identifier: beautiful
+  
+  gamma:
+    ats: greenhouse
+    identifier: gamma
+  
+  tome:
+    ats: greenhouse
+    identifier: tome
+  
+  mmhmm:
+    ats: greenhouse
+    identifier: mmhmm
+  
+  loom:
+    ats: greenhouse
+    identifier: loom
+  
+  riverside:
+    ats: greenhouse
+    identifier: riverside
+  
+  streamyard:
+    ats: greenhouse
+    identifier: streamyard
+  
+  # E-commerce/Marketplace
+  shopify:
+    ats: greenhouse
+    identifier: shopify
+  
+  etsy:
+    ats: greenhouse
+    identifier: etsy
+  
+  poshmark:
+    ats: greenhouse
+    identifier: poshmark
+  
+  mercari:
+    ats: greenhouse
+    identifier: mercari
+  
+  depop:
+    ats: greenhouse
+    identifier: depop
+  
+  grailed:
+    ats: greenhouse
+    identifier: grailed
+  
+  reverb:
+    ats: greenhouse
+    identifier: reverb
+  
+  ebay:
+    ats: greenhouse
+    identifier: ebay
+  
+  offerup:
+    ats: greenhouse
+    identifier: offerup
+  
+  letgo:
+    ats: greenhouse
+    identifier: letgo
+  
+  chairish:
+    ats: greenhouse
+    identifier: chairish
+  
+  onestdibs:
+    ats: greenhouse
+    identifier: 1stdibs
+  
+  goat:
+    ats: greenhouse
+    identifier: goat
+  
+  flightclub:
+    ats: greenhouse
+    identifier: flightclub
+  
+  # Gaming
+  epic:
+    ats: greenhouse
+    identifier: epic
+  
+  riot:
+    ats: greenhouse
+    identifier: riot
+  
+  valve:
+    ats: greenhouse
+    identifier: valve
+  
+  unity:
+    ats: greenhouse
+    identifier: unity
+  
+  unreal:
+    ats: greenhouse
+    identifier: unreal
+  
+  zynga:
+    ats: greenhouse
+    identifier: zynga
+  
+  playtika:
+    ats: greenhouse
+    identifier: playtika
+  
+  king:
+    ats: greenhouse
+    identifier: king
+  
+  rovio:
+    ats: greenhouse
+    identifier: rovio
+  
+  glu:
+    ats: greenhouse
+    identifier: glu
+  
+  jamcity:
+    ats: greenhouse
+    identifier: jamcity
+  
+  kabam:
+    ats: greenhouse
+    identifier: kabam
+  
+  machinezone:
+    ats: greenhouse
+    identifier: machinezone
+  
+  netmarble:
+    ats: greenhouse
+    identifier: netmarble
+  
+  nexon:
+    ats: greenhouse
+    identifier: nexon
+  
+  ncsoft:
+    ats: greenhouse
+    identifier: ncsoft
+  
+  # HealthTech
+  devoted:
+    ats: greenhouse
+    identifier: devoted
+  
+  bright:
+    ats: greenhouse
+    identifier: bright
+  
+  clover:
+    ats: greenhouse
+    identifier: clover
+  
+  alignment:
+    ats: greenhouse
+    identifier: alignment
+  
+  cityblock:
+    ats: greenhouse
+    identifier: cityblock
+  
+  twentythreeandme:
+    ats: greenhouse
+    identifier: 23andme
+  
+  tempus:
+    ats: greenhouse
+    identifier: tempus
+  
+  flatiron:
+    ats: greenhouse
+    identifier: flatiron
+  
+  grail:
+    ats: greenhouse
+    identifier: grail
+  
+  freenome:
+    ats: greenhouse
+    identifier: freenome
+  
+  guardant:
+    ats: greenhouse
+    identifier: guardant
+  
+  illumina:
+    ats: greenhouse
+    identifier: illumina
+  
+  tenx:
+    ats: greenhouse
+    identifier: 10x
+  
+  teladoc:
+    ats: greenhouse
+    identifier: teladoc
+  
+  hims:
+    ats: greenhouse
+    identifier: hims
+  
+  hers:
+    ats: greenhouse
+    identifier: hers
+  
+  capsule:
+    ats: greenhouse
+    identifier: capsule
+  
+  truepill:
+    ats: greenhouse
+    identifier: truepill
+  
+  alto:
+    ats: greenhouse
+    identifier: alto
+  
+  # ========== ASHBY COMPANIES ==========
+  
+  # AI/ML
+  mistral:
+    ats: ashby
+    identifier: mistral
+  
+  together_ai:
+    ats: ashby
+    identifier: together
+  
+  fireworks:
+    ats: ashby
+    identifier: fireworks
+  
+  anyscale_ash:
+    ats: ashby
+    identifier: anyscale
+  
+  replicate_ai:
+    ats: ashby
+    identifier: replicate
+  
+  baseten:
+    ats: ashby
+    identifier: baseten
+  
+  banana:
+    ats: ashby
+    identifier: banana
+  
+  beam:
+    ats: ashby
+    identifier: beam
+  
+  gantry:
+    ats: ashby
+    identifier: gantry
+  
+  arize:
+    ats: ashby
+    identifier: arize
+  
+  fiddler:
+    ats: ashby
+    identifier: fiddler
+  
+  wandb_ash:
+    ats: ashby
+    identifier: wandb
+  
+  labelbox:
+    ats: ashby
+    identifier: labelbox
+  
+  snorkel:
+    ats: ashby
+    identifier: snorkel
+  
+  scale_ai:
+    ats: ashby
+    identifier: scale
+  
+  # DevTools
+  vercel_ash:
+    ats: ashby
+    identifier: vercel
+  
+  fly_ash:
+    ats: ashby
+    identifier: fly
+  
+  railway_ash:
+    ats: ashby
+    identifier: railway
+  
+  hop:
+    ats: ashby
+    identifier: hop
+  
+  porter:
+    ats: ashby
+    identifier: porter
+  
+  northflank:
+    ats: ashby
+    identifier: northflank
+  
+  replit_ash:
+    ats: ashby
+    identifier: replit
+  
+  valtown:
+    ats: ashby
+    identifier: val-town
+  
+  gitpod_ash:
+    ats: ashby
+    identifier: gitpod
+  
+  coder:
+    ats: ashby
+    identifier: coder
+  
+  devpod:
+    ats: ashby
+    identifier: devpod
+  
+  devzero:
+    ats: ashby
+    identifier: devzero
+  
+  daytona:
+    ats: ashby
+    identifier: daytona
+  
+  # Database/Backend
+  turso:
+    ats: ashby
+    identifier: turso
+  
+  xata:
+    ats: ashby
+    identifier: xata
+  
+  convex_ash:
+    ats: ashby
+    identifier: convex
+  
+  electric_sql:
+    ats: ashby
+    identifier: electric
+  
+  pglite:
+    ats: ashby
+    identifier: pglite
+  
+  tembo:
+    ats: ashby
+    identifier: tembo
+  
+  timescale_ash:
+    ats: ashby
+    identifier: timescale
+  
+  clickhouse_ash:
+    ats: ashby
+    identifier: clickhouse
+  
+  materialize_ash:
+    ats: ashby
+    identifier: materialize
+  
+  singlestore_ash:
+    ats: ashby
+    identifier: singlestore
+  
+  rockset_ash:
+    ats: ashby
+    identifier: rockset
+  
+  # Fintech
+  stripe_ash:
+    ats: ashby
+    identifier: stripe
+  
+  increase:
+    ats: ashby
+    identifier: increase
+  
+  modern_treasury:
+    ats: ashby
+    identifier: modern-treasury
+  
+  treasury_prime:
+    ats: ashby
+    identifier: treasury-prime
+  
+  synapse:
+    ats: ashby
+    identifier: synapse
+  
+  bond:
+    ats: ashby
+    identifier: bond
+  
+  griffin:
+    ats: ashby
+    identifier: griffin
+  
+  checkout_ash:
+    ats: ashby
+    identifier: checkout
+  
+  adyen_ash:
+    ats: ashby
+    identifier: adyen
+  
+  mollie:
+    ats: ashby
+    identifier: mollie
+  
+  # Productivity
+  cal_com:
+    ats: ashby
+    identifier: cal
+  
+  savvycal:
+    ats: ashby
+    identifier: savvycal
+  
+  grain:
+    ats: ashby
+    identifier: grain
+  
+  tactiq:
+    ats: ashby
+    identifier: tactiq
+  
+  otter:
+    ats: ashby
+    identifier: otter
+  
+  fireflies:
+    ats: ashby
+    identifier: fireflies
+  
+  fathom:
+    ats: ashby
+    identifier: fathom
+  
+  granola:
+    ats: ashby
+    identifier: granola
+  
+  # Security
+  wiz_ash:
+    ats: ashby
+    identifier: wiz
+  
+  orca_ash:
+    ats: ashby
+    identifier: orca
+  
+  snyk_ash:
+    ats: ashby
+    identifier: snyk
+  
+  bearer:
+    ats: ashby
+    identifier: bearer
+  
+  aikido:
+    ats: ashby
+    identifier: aikido
+  
+  escape:
+    ats: ashby
+    identifier: escape
+  
+  brightsec:
+    ats: ashby
+    identifier: brightsec
+  
+  # Data/Analytics
+  motherduck:
+    ats: ashby
+    identifier: motherduck
+  
+  rill:
+    ats: ashby
+    identifier: rill
+  
+  evidence:
+    ats: ashby
+    identifier: evidence
+  
+  lightdash:
+    ats: ashby
+    identifier: lightdash
+  
+  hyperquery:
+    ats: ashby
+    identifier: hyperquery
+  
+  count:
+    ats: ashby
+    identifier: count
+  
+  whaly:
+    ats: ashby
+    identifier: whaly
+  
+  # ========== LEVER COMPANIES ==========
+  
+  # Tech Giants
+  netflix:
+    ats: lever
+    identifier: netflix
+  
+  shopify_lever:
+    ats: lever
+    identifier: shopify
+  
+  github:
+    ats: lever
+    identifier: github
+  
+  gitlab_lever:
+    ats: lever
+    identifier: gitlab
+  
+  atlassian:
+    ats: lever
+    identifier: atlassian
+  
+  elastic_lever:
+    ats: lever
+    identifier: elastic
+  
+  mongodb_lever:
+    ats: lever
+    identifier: mongodb
+  
+  redis_lever:
+    ats: lever
+    identifier: redis
+  
+  cockroach_lever:
+    ats: lever
+    identifier: cockroach
+  
+  datastax:
+    ats: lever
+    identifier: datastax
+  
+  aiven:
+    ats: lever
+    identifier: aiven
+  
+  # DevTools
+  postman:
+    ats: lever
+    identifier: postman
+  
+  insomnia:
+    ats: lever
+    identifier: insomnia
+  
+  hoppscotch:
+    ats: lever
+    identifier: hoppscotch
+  
+  bruno:
+    ats: lever
+    identifier: bruno
+  
+  hasura:
+    ats: lever
+    identifier: hasura
+  
+  apollo:
+    ats: lever
+    identifier: apollo
+  
+  graphql:
+    ats: lever
+    identifier: graphql
+  
+  dgraph:
+    ats: lever
+    identifier: dgraph
+  
+  # Observability
+  pagerduty:
+    ats: lever
+    identifier: pagerduty
+  
+  opsgenie:
+    ats: lever
+    identifier: opsgenie
+  
+  oncall:
+    ats: lever
+    identifier: oncall
+  
+  incident:
+    ats: lever
+    identifier: incident
+  
+  rootly:
+    ats: lever
+    identifier: rootly
+  
+  firehydrant:
+    ats: lever
+    identifier: firehydrant
+  
+  blameless:
+    ats: lever
+    identifier: blameless
+  
+  # Fintech
+  wise:
+    ats: lever
+    identifier: wise
+  
+  transferwise:
+    ats: lever
+    identifier: transferwise
+  
+  payoneer:
+    ats: lever
+    identifier: payoneer
+  
+  remitly:
+    ats: lever
+    identifier: remitly
+  
+  remittance:
+    ats: lever
+    identifier: remittance
+  
+  currencycloud:
+    ats: lever
+    identifier: currencycloud
+  
+  rapyd:
+    ats: lever
+    identifier: rapyd
+  
+  # Productivity
+  canva_lever:
+    ats: lever
+    identifier: canva
+  
+  figma_lever:
+    ats: lever
+    identifier: figma
+  
+  spline:
+    ats: lever
+    identifier: spline
+  
+  rive:
+    ats: lever
+    identifier: rive
+  
+  framer:
+    ats: lever
+    identifier: framer
+  
+  webflow_lever:
+    ats: lever
+    identifier: webflow
+  
+  bubble_lever:
+    ats: lever
+    identifier: bubble
+  
+  softr:
+    ats: lever
+    identifier: softr
+  
+  glide:
+    ats: lever
+    identifier: glide
+  
+  adalo:
+    ats: lever
+    identifier: adalo
+  
+  # Gaming
+  valve_lever:
+    ats: lever
+    identifier: valve
+  
+  riotgames:
+    ats: lever
+    identifier: riotgames
+  
+  bungie:
+    ats: lever
+    identifier: bungie
+  
+  respawn:
+    ats: lever
+    identifier: respawn
+  
+  blizzard:
+    ats: lever
+    identifier: blizzard
+  
+  activision:
+    ats: lever
+    identifier: activision
+  
+  ea:
+    ats: lever
+    identifier: ea
+  
+  taketwo:
+    ats: lever
+    identifier: take-two
+  
+  rockstar:
+    ats: lever
+    identifier: rockstar
+  
+  twok:
+    ats: lever
+    identifier: 2k
+  
+  # Infrastructure
+  digitalocean:
+    ats: lever
+    identifier: digitalocean
+  
+  linode:
+    ats: lever
+    identifier: linode
+  
+  hetzner:
+    ats: lever
+    identifier: hetzner
+  
+  ovh:
+    ats: lever
+    identifier: ovh
+  
+  scaleway:
+    ats: lever
+    identifier: scaleway
+  
+  upcloud:
+    ats: lever
+    identifier: upcloud
+  
+  # ========== SMARTRECRUITERS COMPANIES ==========
+  
+  # Tech Giants
+  microsoft:
+    ats: smartrecruiters
+    identifier: microsoft
+  
+  oracle:
+    ats: smartrecruiters
+    identifier: oracle
+  
+  sap:
+    ats: smartrecruiters
+    identifier: sap
+  
+  ibm:
+    ats: smartrecruiters
+    identifier: ibm
+  
+  intel:
+    ats: smartrecruiters
+    identifier: intel
+  
+  amd:
+    ats: smartrecruiters
+    identifier: amd
+  
+  nvidia:
+    ats: smartrecruiters
+    identifier: nvidia
+  
+  qualcomm:
+    ats: smartrecruiters
+    identifier: qualcomm
+  
+  broadcom:
+    ats: smartrecruiters
+    identifier: broadcom
+  
+  marvell:
+    ats: smartrecruiters
+    identifier: marvell
+  
+  # Social/Consumer
+  meta:
+    ats: smartrecruiters
+    identifier: meta
+  
+  facebook:
+    ats: smartrecruiters
+    identifier: facebook
+  
+  instagram:
+    ats: smartrecruiters
+    identifier: instagram
+  
+  whatsapp:
+    ats: smartrecruiters
+    identifier: whatsapp
+  
+  tiktok:
+    ats: smartrecruiters
+    identifier: tiktok
+  
+  snap:
+    ats: smartrecruiters
+    identifier: snap
+  
+  snapchat:
+    ats: smartrecruiters
+    identifier: snapchat
+  
+  linkedin_sr:
+    ats: smartrecruiters
+    identifier: linkedin
+  
+  twitter:
+    ats: smartrecruiters
+    identifier: twitter
+  
+  x:
+    ats: smartrecruiters
+    identifier: x
+  
+  # Automotive
+  tesla:
+    ats: smartrecruiters
+    identifier: tesla
+  
+  rivian:
+    ats: smartrecruiters
+    identifier: rivian
+  
+  lucid:
+    ats: smartrecruiters
+    identifier: lucid
+  
+  fisker:
+    ats: smartrecruiters
+    identifier: fisker
+  
+  ford:
+    ats: smartrecruiters
+    identifier: ford
+  
+  gm:
+    ats: smartrecruiters
+    identifier: gm
+  
+  volkswagen:
+    ats: smartrecruiters
+    identifier: volkswagen
+  
+  bmw:
+    ats: smartrecruiters
+    identifier: bmw
+  
+  mercedes:
+    ats: smartrecruiters
+    identifier: mercedes
+  
+  toyota:
+    ats: smartrecruiters
+    identifier: toyota
+  
+  honda:
+    ats: smartrecruiters
+    identifier: honda
+  
+  nissan:
+    ats: smartrecruiters
+    identifier: nissan
+  
+  # Enterprise Software
+  servicenow:
+    ats: smartrecruiters
+    identifier: servicenow
+  
+  workday:
+    ats: smartrecruiters
+    identifier: workday
+  
+  salesforce_sr:
+    ats: smartrecruiters
+    identifier: salesforce
+  
+  hubspot:
+    ats: smartrecruiters
+    identifier: hubspot
+  
+  zendesk:
+    ats: smartrecruiters
+    identifier: zendesk
+  
+  freshworks:
+    ats: smartrecruiters
+    identifier: freshworks
+  
+  zoho:
+    ats: smartrecruiters
+    identifier: zoho
+  
+  jira:
+    ats: smartrecruiters
+    identifier: jira
+  
+  confluence:
+    ats: smartrecruiters
+    identifier: confluence
+  
+  trello:
+    ats: smartrecruiters
+    identifier: trello
+  
+  # Retail/Consumer
+  amazon:
+    ats: smartrecruiters
+    identifier: amazon
+  
+  walmart:
+    ats: smartrecruiters
+    identifier: walmart
+  
+  target:
+    ats: smartrecruiters
+    identifier: target
+  
+  bestbuy:
+    ats: smartrecruiters
+    identifier: bestbuy
+  
+  homedepot:
+    ats: smartrecruiters
+    identifier: homedepot
+  
+  lowes:
+    ats: smartrecruiters
+    identifier: lowes
+  
+  costco:
+    ats: smartrecruiters
+    identifier: costco
+  
+  samsclub:
+    ats: smartrecruiters
+    identifier: samsclub
+  
+  macys:
+    ats: smartrecruiters
+    identifier: macys
+  
+  nordstrom:
+    ats: smartrecruiters
+    identifier: nordstrom
+  
+  # Food/Beverage
+  mcdonalds:
+    ats: smartrecruiters
+    identifier: mcdonalds
+  
+  starbucks:
+    ats: smartrecruiters
+    identifier: starbucks
+  
+  chipotle:
+    ats: smartrecruiters
+    identifier: chipotle
+  
+  subway:
+    ats: smartrecruiters
+    identifier: subway
+  
+  tacobell:
+    ats: smartrecruiters
+    identifier: tacobell
+  
+  kfc:
+    ats: smartrecruiters
+    identifier: kfc
+  
+  pizzahut:
+    ats: smartrecruiters
+    identifier: pizzahut
+  
+  wendys:
+    ats: smartrecruiters
+    identifier: wendys
+  
+  burgerking:
+    ats: smartrecruiters
+    identifier: burgerking
+  
+  dunkin:
+    ats: smartrecruiters
+    identifier: dunkin
+  
+  # ========== RECRUITEE COMPANIES ==========
+  
+  # European Tech
+  adyen_rec:
+    ats: recruitee
+    identifier: adyen
+  
+  mollie_rec:
+    ats: recruitee
+    identifier: mollie
+  
+  messagebird:
+    ats: recruitee
+    identifier: messagebird
+  
+  sendcloud:
+    ats: recruitee
+    identifier: sendcloud
+  
+  mews:
+    ats: recruitee
+    identifier: mews
+  
+  productboard:
+    ats: recruitee
+    identifier: productboard
+  
+  kontist:
+    ats: recruitee
+    identifier: kontist
+  
+  n26_rec:
+    ats: recruitee
+    identifier: n26
+  
+  revolut_rec:
+    ats: recruitee
+    identifier: revolut
+  
+  wise_rec:
+    ats: recruitee
+    identifier: wise
+  
+  # Marketing/SaaS
+  drift:
+    ats: recruitee
+    identifier: drift
+  
+  intercom_rec:
+    ats: recruitee
+    identifier: intercom
+  
+  front:
+    ats: recruitee
+    identifier: front
+  
+  helpscout:
+    ats: recruitee
+    identifier: helpscout
+  
+  crisp:
+    ats: recruitee
+    identifier: crisp
+  
+  tawk:
+    ats: recruitee
+    identifier: tawk
+  
+  tidio:
+    ats: recruitee
+    identifier: tidio
+  
+  # Productivity
+  miro_rec:
+    ats: recruitee
+    identifier: miro
+  
+  lucidchart:
+    ats: recruitee
+    identifier: lucidchart
+  
+  figma_rec:
+    ats: recruitee
+    identifier: figma
+  
+  sketch:
+    ats: recruitee
+    identifier: sketch
+  
+  invision:
+    ats: recruitee
+    identifier: invision
+  
+  abstract:
+    ats: recruitee
+    identifier: abstract
+  
+  zeplin:
+    ats: recruitee
+    identifier: zeplin
+  
+  # Data/Analytics
+  mixpanel_rec:
+    ats: recruitee
+    identifier: mixpanel
+  
+  amplitude_rec:
+    ats: recruitee
+    identifier: amplitude
+  
+  heap:
+    ats: recruitee
+    identifier: heap
+  
+  fullstory:
+    ats: recruitee
+    identifier: fullstory
+  
+  hotjar:
+    ats: recruitee
+    identifier: hotjar
+  
+  logrocket_rec:
+    ats: recruitee
+    identifier: logrocket
+  
+  smartlook:
+    ats: recruitee
+    identifier: smartlook
+  
+  # Ecommerce
+  shopify_rec:
+    ats: recruitee
+    identifier: shopify
+  
+  woocommerce:
+    ats: recruitee
+    identifier: woocommerce
+  
+  bigcommerce:
+    ats: recruitee
+    identifier: bigcommerce
+  
+  magento:
+    ats: recruitee
+    identifier: magento
+  
+  prestashop:
+    ats: recruitee
+    identifier: prestashop
+  
+  opencart:
+    ats: recruitee
+    identifier: opencart
+  
+  wix:
+    ats: recruitee
+    identifier: wix
+  
+  squarespace:
+    ats: recruitee
+    identifier: squarespace
+  
+  weebly:
+    ats: recruitee
+    identifier: weebly

@@ -956,3 +956,43 @@ companies:
   lyra:
     ats: ashby
     identifier: lyra
+  
+# Database Analytics (149 jobs)
+  clickhouse:
+    ats: greenhouse
+    identifier: clickhouse
+
+  # Observability (14 jobs)
+  honeycomb:
+    ats: greenhouse
+    identifier: honeycomb
+
+  # Fintech/Cards (9 jobs)
+  lithic:
+    ats: greenhouse
+    identifier: lithic
+
+  # Workflow Automation (38 jobs)
+  make:
+    ats: greenhouse
+    identifier: make
+
+  # Streaming Database (8 jobs)
+  materialize:
+    ats: greenhouse
+    identifier: materialize
+
+  # Security (1 job)
+  orca:
+    ats: greenhouse
+    identifier: orca
+
+  # Web IDE (8 jobs)
+  stackblitz:
+    ats: greenhouse
+    identifier: stackblitz
+
+  # Workflow Orchestration (2 jobs)
+  temporal:
+    ats: greenhouse
+    identifier: temporal
